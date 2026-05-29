@@ -1,4 +1,4 @@
-# [Project Name: Artemis Landing Site Predictor]
+# Project Name: Artemis Landing Site Predictor
 
 ## Overview
 A web-based interactive 3D platform that evaluates and visualizes machine-learning-driven success probabilities for NASA Artemis candidate landing sites at the Lunar South Pole.
