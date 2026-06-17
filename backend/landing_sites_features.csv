@@ -1,0 +1,15 @@
+site_id,display_name,prefix_group,latitude,longitude,max_slope_deg,elevation_meters
+amundsen_rim,Amundsen Rim,DM1,-84.23,69.3,4.95,424.26
+de_gerlache_rim_1,de Gerlache Rim 1,Site11,-88.67,-66.37,15.77,1580.95
+de_gerlache_rim_2,de Gerlache Rim 2,SL2,-88.3,-60.0,14.71,6.32
+faustini_rim_a,Faustini Rim A,LM7,-87.86,90.0,9.17,42.03
+nobile_rim_1,Nobile Rim 1,Site06,-85.4,35.3,3.53,5750.22
+nobile_rim_2,Nobile Rim 2,DM2,-84.2,60.7,2.23,1123.07
+shackleton_rim,Shackleton Rim,Site04,-89.77,-171.87,33.49,768.8
+shackleton_rim_b,Shackleton Rim B,LM1,-89.52,56.31,18.25,-57.93
+shoemaker_rim_a,Shoemaker Rim A,LM2,-88.08,11.89,8.08,-616.99
+shoemaker_rim_b,Shoemaker Rim B,LM3,-88.38,16.59,7.19,-410.42
+shoemaker_rim_c,Shoemaker Rim C,LM4,-88.96,37.23,3.24,-451.22
+shoemaker_rim_d,Shoemaker Rim D,LM5,-88.63,74.62,0.63,-446.61
+shoemaker_rim_e,Shoemaker Rim E,LM6,-87.95,71.27,7.14,-854.65
+shoemaker_rim_f,Shoemaker Rim F,LM8,-87.34,60.26,1.44,477.92
