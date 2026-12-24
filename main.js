@@ -40,6 +40,10 @@
   let transitions = false, frame = 0, firstPass = true;
   let aimX = 0, aimY = 0, dx = 0, dy = 0, last = 0;
   let chapter = '', phaseIndex = -1, lastSprite = -1, atlas, renderMoon, inView = true;
+  const regionHomeYaw=0,regionHomePitch=-Math.PI/2;
+  const regionZoomScale=4;
+  let lunarLoad=null, moonRequested=false, regionRenderer=null, regionDetailRenderer=null, regionDetailRendererPromise=null, regionYaw=regionHomeYaw, regionPitch=regionHomePitch, regionDrag=null, regionSuppressClick=null;
+  let regionSpinFrame=0,regionLastFrame=0,regionSpinVisible=false;
   let metrics = {}, dirty = true;
 
   function queue() {
@@ -55,7 +59,7 @@
     };
     dirty = false;
   }
-  function resize(){ dirty = true;queue(); }
+  function resize(){ dirty = true;if(regionRenderer)drawRegionSurface();queue(); }
   new ResizeObserver(resize).observe(document.body);
   window.addEventListener('resize', resize, {passive:true});
   window.addEventListener('scroll', queue, {passive:true});
@@ -183,6 +187,7 @@
       document.getAnimations().filter(a=>a instanceof Animation && !a.id.startsWith('wipe')).forEach(a=>a.cancel());
       filmPoster.style.transform='';
     }else bootMoon();
+    updateRegionSpin();
     queue();
   }
   motion.addEventListener('click',()=>{
@@ -286,22 +291,119 @@
   ];
   const regionMap=$('#region-model');
   const regionMapArt=$('#region-model-art');
+  const regionFallback=regionMapArt.querySelector('img:first-child');
+  const regionSurface=$('#region-surface');
+  const regionDetailSurface=$('#region-detail-surface');
+  const regionTexture=$('#region-texture');
+  const regionHeight=$('#region-height');
+  const regionPoleCue=$('#region-pole-cue');
   const regionMarkers=$$('.region-poi');
   const regionReset=$('#region-reset');
+  function updateRegionMarkers(){
+    const cy=Math.cos(regionYaw),sy=Math.sin(regionYaw),cp=Math.cos(regionPitch),sp=Math.sin(regionPitch);
+    const zoomed=regionMap.classList.contains('is-zoomed');
+    const detail=regionMap.classList.contains('is-detail');
+    let visibleRegionCount=0;
+    regionMarkers.forEach((marker,index)=>{
+      const region=regions.find(item=>item.id===marker.dataset.region);
+      if(!region)return;
+      const latitude=-region.latitude*Math.PI/180,longitude=region.longitude*Math.PI/180;
+      const radius=Math.cos(latitude);
+      const x=radius*Math.sin(longitude);
+      const y=Math.sin(latitude);
+      const z=radius*Math.cos(longitude);
+      const px=x*cy+z*sy;
+      const pz=z*cy-x*sy;
+      const py=y*cp-pz*sp;
+      const depth=y*sp+pz*cp;
+      const pointX=detail?Number(marker.dataset.x):(px+1)*50;
+      const pointY=detail?Number(marker.dataset.y):(1-py)*50;
+      const labelAngle=-Math.PI/2+index*Math.PI*2/regionMarkers.length;
+      const labelX=zoomed?pointX:50+Math.cos(labelAngle)*16;
+      const labelY=zoomed?pointY:50+Math.sin(labelAngle)*16;
+      const offsetX=(pointX-labelX)*regionMapArt.clientWidth/100;
+      const offsetY=(pointY-labelY)*regionMapArt.clientHeight/100;
+      marker.style.left=labelX+'%';
+      marker.style.top=labelY+'%';
+      marker.style.setProperty('--point-dx',offsetX+'px');
+      marker.style.setProperty('--point-dy',offsetY+'px');
+      marker.style.setProperty('--leader-length',Math.hypot(offsetX,offsetY)+'px');
+      marker.style.setProperty('--leader-angle',Math.atan2(offsetY,offsetX)+'rad');
+      marker.dataset.projectedX=pointX;
+      marker.dataset.projectedY=pointY;
+      if(depth>0)visibleRegionCount++;
+      const visible=depth>0&&(!zoomed||marker.getAttribute('aria-pressed')==='true');
+      marker.style.opacity=visible?'1':'0';
+      marker.style.pointerEvents=visible?'auto':'none';
+    });
+    regionPoleCue.hidden=detail||visibleRegionCount>0;
+  }
+  function drawRegionSurface(){
+    if(!regionRenderer)return;
+    const resolutionScale=regionMap.classList.contains('is-zoomed')?regionZoomScale:1;
+    const width=regionMapArt.clientWidth*resolutionScale;
+    const height=regionMapArt.clientHeight*resolutionScale;
+    if(regionMap.classList.contains('is-detail')){
+      if(regionDetailRenderer)regionDetailRenderer(0,0,width,height);
+    }else{
+      regionRenderer(regionYaw,regionPitch,width,height);
+    }
+    updateRegionMarkers();
+  }
+  function updateRegionReset(){
+    const yawOffset=Math.atan2(Math.sin(regionYaw-regionHomeYaw),Math.cos(regionYaw-regionHomeYaw));
+    regionReset.disabled=!regionMap.classList.contains('is-zoomed')&&Math.abs(yawOffset)<.001&&Math.abs(regionPitch-regionHomePitch)<.001;
+  }
   function zoomToRegion(marker){
-    const scale=2.7;
-    const x=regionMapArt.clientWidth*Number(marker.dataset.x)/100;
-    const y=regionMapArt.clientHeight*Number(marker.dataset.y)/100;
+    const scale=regionZoomScale;
+    regionMap.classList.add('is-zoomed','is-detail');
+    regionFallback.removeAttribute('aria-hidden');
+    regionMap.setAttribute('aria-label','Detailed NASA south-pole terrain close-up. Select the marker again to return to the whole Moon.');
+    updateRegionMarkers();
+    const projectedX=parseFloat(marker.dataset.projectedX);
+    const projectedY=parseFloat(marker.dataset.projectedY);
+    const x=regionMapArt.clientWidth*(Number.isFinite(projectedX)?projectedX:Number(marker.dataset.x))/100;
+    const y=regionMapArt.clientHeight*(Number.isFinite(projectedY)?projectedY:Number(marker.dataset.y))/100;
     const dx=regionMap.clientWidth/2-x*scale;
     const dy=regionMap.clientHeight/2-y*scale;
     regionMapArt.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')';
-    regionMap.classList.add('is-zoomed');
-    regionReset.disabled=false;
+    drawRegionSurface();
+    updateRegionReset();
+    updateRegionSpin();
+    loadRegionDetailSurface();
   }
-  function resetRegionMap(){
+  function loadRegionDetailSurface(){
+    $('#region-map-note').textContent='Loading detailed south-pole relief...';
+    if(!regionDetailRendererPromise){
+      regionDetailRendererPromise=loadLunar().then(()=>window.periluneMesh(regionDetailSurface,regionFallback,{color:true,relief:false})).then(renderer=>{
+        if(!renderer)throw new Error('WebGL is unavailable for the detailed lunar surface.');
+        regionDetailRenderer=renderer;
+        return renderer;
+      }).catch(error=>{
+        regionDetailRendererPromise=null;
+        throw error;
+      });
+    }
+    regionDetailRendererPromise.then(()=>{
+      if(!regionMap.classList.contains('is-detail'))return;
+      regionMap.classList.add('is-detail-ready');
+      drawRegionSurface();
+      $('#region-map-note').textContent='Detailed south-pole relief. Select the marker again to return to the Moon.';
+    }).catch(error=>{
+      console.error('Unable to initialize detailed south-pole terrain.',error);
+      $('#region-map-note').textContent='Detailed 3D unavailable; displaying the NASA south-pole map.';
+    });
+  }
+  function resetRegionMap(resetOrientation=false){
     regionMapArt.style.transform='';
-    regionMap.classList.remove('is-zoomed');
-    regionReset.disabled=true;
+    regionMap.classList.remove('is-zoomed','is-detail','is-detail-ready');
+    regionFallback.setAttribute('aria-hidden','true');
+    regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis III candidate regions. Drag to rotate.');
+    if(resetOrientation){regionYaw=regionHomeYaw;regionPitch=regionHomePitch;}
+    drawRegionSurface();
+    $('#region-map-note').textContent='The Moon rotates slowly. Drag to explore; select a numbered point to zoom in, then select it again to zoom out.';
+    updateRegionReset();
+    updateRegionSpin();
   }
   function selectRegion(marker){
     if(regionMap.classList.contains('is-zoomed') && marker.getAttribute('aria-pressed')==='true'){
@@ -321,8 +423,98 @@
     $('#region-pole-distance').textContent=Math.round(poleDistance)+' km';
     zoomToRegion(marker);
   }
-  regionMarkers.forEach(marker=>marker.addEventListener('click',()=>selectRegion(marker)));
-  regionReset.addEventListener('click',resetRegionMap);
+  regionMarkers.forEach(marker=>marker.addEventListener('click',()=>{
+    if(regionSuppressClick===marker){regionSuppressClick=null;return;}
+    selectRegion(marker);
+  }));
+  regionReset.addEventListener('click',()=>resetRegionMap(true));
+  regionMap.addEventListener('pointerdown',event=>{
+    if(!regionRenderer||regionMap.classList.contains('is-detail')||event.button>0)return;
+    const marker=event.target.closest('.region-poi');
+    regionDrag={pointerId:event.pointerId,x:event.clientX,y:event.clientY,yaw:regionYaw,pitch:regionPitch,marker,moved:false};
+    (marker||regionMap).setPointerCapture(event.pointerId);
+    regionMap.classList.add('is-dragging');
+    updateRegionSpin();
+  });
+  regionMap.addEventListener('pointermove',event=>{
+    if(!regionDrag||regionDrag.pointerId!==event.pointerId)return;
+    const deltaX=event.clientX-regionDrag.x,deltaY=event.clientY-regionDrag.y;
+    if(!regionDrag.moved&&Math.hypot(deltaX,deltaY)<5)return;
+    regionDrag.moved=true;
+    regionYaw=regionDrag.yaw+deltaX/regionMap.clientWidth*Math.PI*2;
+    regionPitch=clamp(regionDrag.pitch-deltaY/regionMap.clientHeight*Math.PI,-Math.PI/2,Math.PI/2);
+    drawRegionSurface();
+    updateRegionReset();
+  });
+  function releaseRegionPointer(event){
+    if(!regionDrag||regionDrag.pointerId!==event.pointerId)return;
+    const drag=regionDrag;
+    regionDrag=null;
+    regionMap.classList.remove('is-dragging');
+    if(regionMap.hasPointerCapture(event.pointerId))regionMap.releasePointerCapture(event.pointerId);
+    if(event.type==='pointerup'&&drag.moved&&drag.marker){
+      regionSuppressClick=drag.marker;
+      setTimeout(()=>{if(regionSuppressClick===drag.marker)regionSuppressClick=null;},0);
+    }
+    updateRegionSpin();
+  }
+  regionMap.addEventListener('pointerup',releaseRegionPointer);
+  regionMap.addEventListener('pointercancel',releaseRegionPointer);
+  function regionSpinTick(now){
+    regionSpinFrame=0;
+    if(!regionSpinVisible||!moving||!regionRenderer||document.hidden||regionDrag||regionMap.classList.contains('is-zoomed')){
+      regionLastFrame=0;
+      return;
+    }
+    if(regionLastFrame)regionYaw+=Math.min((now-regionLastFrame)/1000,.1)*.085;
+    regionLastFrame=now;
+    drawRegionSurface();
+    updateRegionReset();
+    regionSpinFrame=requestAnimationFrame(regionSpinTick);
+  }
+  function updateRegionSpin(){
+    const shouldSpin=regionSpinVisible&&moving&&regionRenderer&&!document.hidden&&!regionDrag&&!regionMap.classList.contains('is-zoomed');
+    if(shouldSpin){
+      if(!regionSpinFrame){regionLastFrame=0;regionSpinFrame=requestAnimationFrame(regionSpinTick);}
+    }else if(regionSpinFrame){
+      cancelAnimationFrame(regionSpinFrame);
+      regionSpinFrame=0;
+      regionLastFrame=0;
+    }
+  }
+  document.addEventListener('visibilitychange',updateRegionSpin);
+  const regionSpinObserver=new IntersectionObserver(entries=>{
+    regionSpinVisible=entries.some(entry=>entry.isIntersecting);
+    updateRegionSpin();
+  });
+  regionSpinObserver.observe(regionMap);
+  regionSurface.addEventListener('webglcontextlost',()=>{
+    regionMap.classList.remove('is-3d');
+    regionRenderer=null;
+    regionDetailRenderer=null;
+    regionDetailRendererPromise=null;
+    regionMap.classList.remove('is-detail','is-detail-ready','is-zoomed');
+    regionFallback.removeAttribute('aria-hidden');
+    regionMarkers.forEach(marker=>{
+      marker.style.left='';
+      marker.style.top='';
+      marker.style.opacity='';
+      marker.style.pointerEvents='';
+    });
+    updateRegionSpin();
+  });
+  regionDetailSurface.addEventListener('webglcontextlost',()=>{
+    regionDetailRenderer=null;
+    regionDetailRendererPromise=null;
+    regionMap.classList.remove('is-detail-ready');
+    $('#region-map-note').textContent='Detailed 3D unavailable; displaying the NASA south-pole map.';
+  });
+  const regionGlobeObserver=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    regionGlobeObserver.disconnect();
+    bootRegionSurface();
+  },{rootMargin:'300px'});
+  regionGlobeObserver.observe(regionMap);
   $$('.plan-list details').forEach(block=>block.addEventListener('toggle',()=>{
     if(block.open && moving && !firstPass)block.lastElementChild.animate([{opacity:0,transform:'translateY(-9px)'},{opacity:1,transform:'none'}],{duration:285,easing:ease});
     resize();
@@ -367,18 +559,39 @@
     $('.loop').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1300,delay:130,easing:ease,fill:'backwards'});
     $('.leader path').animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:450,delay:630,easing:ease,fill:'backwards'});
   }
-  let requested=false;
+  function loadLunar(){
+    if(window.periluneMesh)return Promise.resolve();
+    if(!lunarLoad){
+      lunarLoad=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='lunar.js';
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error('Could not load lunar.js'));
+        document.head.appendChild(script);
+      });
+    }
+    return lunarLoad;
+  }
   function bootMoon(){
-    if(requested || navigator.connection?.saveData || !moving || location.protocol==='file:')return;
-    requested=true;
-    const script=document.createElement('script');
-    script.src='lunar.js';script.onload=async()=>{
-      try{
-        renderMoon=await window.periluneMesh($('#moon'),$('#moon-texture'));
-        queue();
-      }catch{ /* The high-resolution lunar plate remains in place. */ }
-    };
-    document.head.appendChild(script);
+    if(moonRequested||navigator.connection?.saveData||!moving||location.protocol==='file:')return;
+    moonRequested=true;
+    loadLunar().then(async()=>{
+      renderMoon=await window.periluneMesh($('#moon'),$('#moon-texture'));
+      queue();
+    }).catch(error=>{moonRequested=false;console.error('Unable to initialize the lunar globe.',error)});
+  }
+  function bootRegionSurface(){
+    if(regionRenderer||navigator.connection?.saveData||location.protocol==='file:')return;
+    loadLunar().then(async()=>{
+      regionRenderer=await window.periluneMesh(regionSurface,regionTexture,{sphere:true,heightImage:regionHeight});
+      if(!regionRenderer)return;
+      regionMap.classList.add('is-3d');
+      regionFallback.setAttribute('aria-hidden','true');
+      regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis III candidate regions. Drag to rotate.');
+      $('#region-map-note').textContent='The Moon rotates slowly. Drag to explore; select a numbered point to zoom in, then select it again to zoom out.';
+      drawRegionSurface();
+      updateRegionSpin();
+    }).catch(error=>console.error('Unable to initialize the south-pole 3D view.',error));
   }
   configureMotion(moving);intro();queue();
 })();

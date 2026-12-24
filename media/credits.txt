@@ -75,10 +75,13 @@ Original material, local media and scientific data
     Catalog   https://science.nasa.gov/svs/cgi-moon-kit/
     Color     Lunar Reconnaissance Orbiter Camera, NASA/GSFC/Arizona State University
     Media     https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_poles_8k.tif
+    Global    https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg
     Height    Lunar Orbiter Laser Altimeter, NASA/GSFC/MIT
     Media     https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_64_uint.tif
+    Preview   https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_3_8bit.jpg
     Assets    moon.tif and elevation.tif, as named for the intro
-    Custom renders of the globe, polar orbit diagram and horizon use these data.
+    The interactive globe uses the global color and height JPEG maps. Custom
+    renders of the globe, polar orbit diagram and horizon use these data.
 
 04   Project proposal and original illustrations   /   both editions
     Source    Suchith Gali, Full project roadmap, user-supplied text, 14 milestones
@@ -594,3 +597,4 @@ P36   Moments before LOS
 Candidate regions map
     Credit    NASA/GSFC/ASU/JSC/AGDT
     Source    https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/
+    Use       High-detail south-pole close-up on the interactive Moon

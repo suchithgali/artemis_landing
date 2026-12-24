@@ -227,13 +227,18 @@
       </div>
       <div class="region-model-wrap">
         <div class="region-model-head">
-          <span class="mono">Lunar south-pole terrain</span>
-          <button id="region-reset" class="region-reset mono" type="button" disabled>Show full map</button>
+          <span class="mono">The Moon · 9 candidate regions</span>
+          <button id="region-reset" class="region-reset mono" type="button" disabled>Reset view</button>
         </div>
-        <div class="region-model" id="region-model" role="group" aria-label="NASA map of Artemis III candidate regions">
+        <div class="region-model" id="region-model" role="group" aria-label="Moon map with nine Artemis III candidate regions">
           <div class="region-model-art" id="region-model-art">
-            <img src="media/artemis-iii-regions.jpg" loading="lazy" decoding="async" width="1430" height="1105" alt="NASA lunar south-pole terrain mosaic showing the nine candidate landing regions outlined in yellow.">
+            <img src="media/artemis-iii-regions.jpg" loading="lazy" decoding="async" width="1430" height="1105" draggable="false" alt="NASA lunar south-pole terrain mosaic showing the nine candidate landing regions outlined in yellow.">
+            <img id="region-texture" class="region-texture-source" src="media/moon-global-color.jpg" decoding="async" width="2048" height="1024" alt="" aria-hidden="true">
+            <img id="region-height" class="region-texture-source" src="media/moon-global-height.jpg" decoding="async" width="1024" height="512" alt="" aria-hidden="true">
+            <canvas id="region-surface" class="region-surface" width="1" height="1" aria-hidden="true"></canvas>
+            <canvas id="region-detail-surface" class="region-surface region-detail-surface" width="1" height="1" aria-hidden="true"></canvas>
             <svg class="region-leaders" viewBox="0 0 1430 1105" aria-hidden="true"><path d="M172 567 104 513M672 530 611 438M829 409 745 327M1201 298 1060 230M958 276 1010 340M1101 475 1047 370M1301 320 1310 421M486 774 573 681M1101 972 998 943"/></svg>
+            <div class="region-pole-cue" id="region-pole-cue" aria-hidden="true" hidden><span>↓</span>South Pole</div>
             <button class="region-poi" type="button" data-region="cabeus-b" data-x="7.3" data-y="46.4" style="--x:12%;--y:51.3%;--target-x:7.3%;--target-y:46.4%" aria-label="Peak near Cabeus B" aria-controls="region-detail" aria-pressed="true"><span aria-hidden="true">01</span></button>
             <button class="region-poi" type="button" data-region="haworth" data-x="42.7" data-y="39.6" style="--x:47%;--y:48%;--target-x:42.7%;--target-y:39.6%" aria-label="Haworth" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">02</span></button>
             <button class="region-poi" type="button" data-region="malapert" data-x="52.1" data-y="29.6" style="--x:58%;--y:37%;--target-x:52.1%;--target-y:29.6%" aria-label="Malapert Massif" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">03</span></button>
@@ -245,8 +250,8 @@
             <button class="region-poi" type="button" data-region="slater" data-x="69.7" data-y="85.3" style="--x:77%;--y:88%;--target-x:69.7%;--target-y:85.3%" aria-label="Slater Plain" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">09</span></button>
           </div>
         </div>
-        <p class="region-map-note mono">Select a marker to zoom in; select it again to zoom out</p>
-        <p class="region-credit mono">Map: NASA / GSFC / ASU / JSC / AGDT</p>
+        <p class="region-map-note mono" id="region-map-note">Drag to rotate; select a marker to zoom in, then select it again to zoom out</p>
+        <p class="region-credit mono">Globe: NASA / LRO / GSFC / ASU · Polar detail: NASA / GSFC / ASU / JSC / AGDT</p>
         <a class="region-report mono" href="https://ntrs.nasa.gov/citations/20250011660" target="_blank" rel="noreferrer">NASA technical site-selection summary <span aria-hidden="true">↗</span></a>
       </div>
     </div>
