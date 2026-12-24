@@ -95,6 +95,9 @@
 .region-poi:before{content:"";position:absolute;inset:4px;border:1px solid var(--signal);border-radius:50%}
 .region-poi span{font:500 .62rem/1 Plex,monospace;letter-spacing:-.04em}
 .region-poi:hover,.region-poi[aria-pressed=true]{transform:translate(-50%,-50%) scale(1.16);background:var(--signal);color:#08090a}
+.region-model.is-zoomed .region-poi{width:6px;height:6px;background:transparent;border-color:white;box-shadow:0 0 0 1px #08090a,0 0 0 2px var(--signal)}
+.region-model.is-zoomed .region-poi:before,.region-model.is-zoomed .region-poi span{display:none}
+.region-model.is-zoomed .region-poi:hover,.region-model.is-zoomed .region-poi[aria-pressed=true]{transform:translate(-50%,-50%);background:transparent;color:var(--signal)}
 .region-map-note{margin-top:1.2rem;color:#42433f}
 .region-credit{margin-top:.55rem;color:#666761}
 .region-report{margin-top:.55rem;color:#292a28;font-size:.72rem}
