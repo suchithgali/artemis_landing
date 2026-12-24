@@ -273,29 +273,48 @@
     }
   });
 
-  // Spherical reference model. All quantities here are SI until display.
-  const height=$('#height');
-  const orbitPoint=$('#orbit-point');
-  const speedFormat=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
-  function calculate(){
-    const km=height.valueAsNumber, mu=4.902800118e12, R=1737400;
-    const r=R+km*1000, velocity=Math.sqrt(mu/r);
-    $('#v').textContent=speedFormat.format(velocity);
-    $('#g').textContent=(mu/(r*r)).toFixed(3);
-    $('#t').textContent=(2*Math.PI*r/velocity/60).toFixed(2);
-    $('#height-value').textContent=km+' km';
-    height.setAttribute('aria-valuetext',km+' kilometres');
-    height.style.setProperty('--fill',100*(km-20)/380+'%');
-    const rr=219.52*r/R;
-    $('#orbit-circle').setAttribute('r',rr);
-    $('#radius-line').setAttribute('y2',300-rr);
-    $('#orbit-dot').setAttribute('cy',300-rr);
-    orbitPoint.setAttribute('transform','rotate('+(43+(km-100)*.64)+' 300 300)');
+  const regions=[
+    ['cabeus-b','Peak near Cabeus B','A high point near Cabeus B crater.'],
+    ['haworth','Haworth','An area around Haworth crater.'],
+    ['malapert','Malapert Massif','A mountainous massif in the polar highlands.'],
+    ['mouton-plateau','Mons Mouton Plateau','A plateau in the Mons Mouton highlands.'],
+    ['mouton','Mons Mouton','A separate candidate area near Mons Mouton.'],
+    ['nobile-1','Nobile Rim 1','A candidate area along the Nobile crater rim.'],
+    ['nobile-2','Nobile Rim 2','A second candidate region on the Nobile crater rim.'],
+    ['gerlache-2','de Gerlache Rim 2','A candidate area on the de Gerlache crater rim.'],
+    ['slater','Slater Plain','A plain in the lunar south-polar terrain.']
+  ];
+  const regionMap=$('#region-model');
+  const regionMapArt=$('#region-model-art');
+  const regionMarkers=$$('.region-poi');
+  const regionReset=$('#region-reset');
+  function zoomToRegion(marker){
+    const scale=2.7;
+    const x=regionMapArt.clientWidth*Number(marker.dataset.x)/100;
+    const y=regionMapArt.clientHeight*Number(marker.dataset.y)/100;
+    const dx=regionMap.clientWidth/2-x*scale;
+    const dy=regionMap.clientHeight/2-y*scale;
+    regionMapArt.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')';
+    regionMap.classList.add('is-zoomed');
+    regionReset.disabled=false;
   }
-  height.addEventListener('input',calculate);
-  $('#reset-orbit').onclick=()=>{height.value=100;calculate()};
-  calculate();
-  $$('.plan-list details,.derivation').forEach(block=>block.addEventListener('toggle',()=>{
+  function selectRegion(marker){
+    const index=regions.findIndex(([id])=>id===marker.dataset.region);
+    if(index<0)return;
+    const [,name,terrain]=regions[index];
+    regionMarkers.forEach(button=>button.setAttribute('aria-pressed',String(button===marker)));
+    $('#region-index').textContent='Region '+String(index+1).padStart(2,'0')+' / 09';
+    $('#region-name').textContent=name;
+    $('#region-description').textContent=terrain;
+    zoomToRegion(marker);
+  }
+  regionMarkers.forEach(marker=>marker.addEventListener('click',()=>selectRegion(marker)));
+  regionReset.addEventListener('click',()=>{
+    regionMapArt.style.transform='';
+    regionMap.classList.remove('is-zoomed');
+    regionReset.disabled=true;
+  });
+  $$('.plan-list details').forEach(block=>block.addEventListener('toggle',()=>{
     if(block.open && moving && !firstPass)block.lastElementChild.animate([{opacity:0,transform:'translateY(-9px)'},{opacity:1,transform:'none'}],{duration:285,easing:ease});
     resize();
   }));

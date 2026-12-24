@@ -21,7 +21,7 @@
 <header id="mast">
   <a class="lockup" href="#mission" aria-label="Perilune home"><img alt="Perilune" width="625" height="108" src="brand/lockup.svg"></a>
   <nav id="main-nav" aria-label="Chapters">
-    <a href="#mission" aria-current="location">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Orbit lab</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
+    <a href="#mission" aria-current="location">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Regions</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
   </nav>
   <div class="settings">
     <button id="motion" class="mono" aria-pressed="true" aria-label="Motion" title="Toggle motion"><svg aria-hidden="true" viewBox="0 0 24 22" width="23" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 11h3M2 6h6M2 16h6M11 4l-1 5h6l-2 9 8-11h-6l1-3Z"/></svg><span>Motion <b>on</b></span></button>
@@ -30,7 +30,7 @@
   <div class="reading" aria-hidden="true"></div>
 </header>
 <nav id="mobile-nav" aria-label="Mobile chapters" hidden>
-  <a href="#mission">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Orbit lab</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
+  <a href="#mission">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Regions</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
   <span class="mono">A project by Suchith Gali</span>
 </nav>
 <main id="main">
@@ -102,39 +102,46 @@
       </div>
     </div>
   </section>
-  <section id="orbit" class="light" data-chapter="Orbit lab" aria-labelledby="lab-title">
-    <div class="lab-wrap">
-      <div class="lab-copy">
-        <p class="kicker mono"><span class="speed"></span>Interactive reference model</p>
-        <h2 id="lab-title" class="display sliced">Orbit lab</h2>
-        <p class="body-text">How fast do you need to move to stay in orbit? Change the altitude and see how speed and gravity respond.</p>
-        <div class="control">
-          <label for="height" class="mono">Altitude</label><output id="height-value" for="height">100 km</output>
-          <input id="height" type="range" min="20" max="400" step="1" value="100" aria-valuetext="100 kilometres">
-          <div class="control-labels mono"><span>20 km</span><button id="reset-orbit">Reset to 100 km</button><span>400 km</span></div>
+  <section id="orbit" class="light" data-chapter="Regions" aria-labelledby="regions-title">
+    <div class="lab-wrap region-wrap">
+      <div class="lab-copy region-copy">
+        <p class="kicker mono"><span class="speed"></span>NASA Artemis III candidate regions</p>
+        <h2 id="regions-title" class="display sliced">South pole<br>regions</h2>
+        <p class="body-text">Explore the nine lunar south-pole regions NASA identified as potential Artemis III landing areas. Each region contains multiple possible sites; the final touchdown location has not been selected.</p>
+        <div class="region-detail" id="region-detail" aria-live="polite" aria-atomic="true">
+          <p class="region-index mono" id="region-index">Region 01 / 09</p>
+          <h3 id="region-name">Peak near Cabeus B</h3>
+          <p class="region-terrain-label mono">Terrain context</p>
+          <p class="region-description" id="region-description">A high point near Cabeus B crater.</p>
+          <p class="region-status"><span class="mono">Candidate status</span> One of nine regions under review; multiple potential landing sites remain within the area.</p>
+          <p class="region-status"><span class="mono">NASA selection factors</span> Terrain safety, surface hazards, sunlight, communications, mission availability and science value.</p>
+          <a class="region-source mono" href="https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/" target="_blank" rel="noreferrer">NASA region update <span aria-hidden="true">↗</span></a>
         </div>
-        <details class="derivation"><summary class="mono">Show the math</summary>
-          <div><p>For a circular orbit, gravity supplies the acceleration that curves the flight path. Set <i>v²/r = μ/r²</i> and solve for speed.</p>
-          <p class="equations">r = R + h &nbsp; · &nbsp; v = √(μ/r)<br>g = μ/r² &nbsp; · &nbsp; T = 2πr/v</p>
-          <p>Here <i>R</i> is the mean lunar radius, 1,737.4 km. The <a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noreferrer">lunar gravitational parameter</a> <i>μ</i> is 4,902.800118 km³/s². This reference assumes a spherical Moon, no thrust and no drag.</p></div>
-        </details>
       </div>
-      <div class="diagram" aria-hidden="true">
-        <img src="media/orbit.webp" loading="lazy" decoding="async" width="1000" height="1000" alt="">
-        <svg viewBox="0 0 600 600" fill="none">
-          <circle cx="300" cy="300" r="279" stroke="#989892" stroke-dasharray="1 6"/>
-          <path d="M12 300H588M300 12V588" stroke="#1b1b1a" opacity=".32" stroke-dasharray="4 8"/>
-          <path d="M10 300H30M570 300H590M300 10V30M300 570V590" stroke="#1b1b1a" stroke-width="2"/>
-          <circle r="233" cx="300" cy="300" stroke="#ff5226" stroke-width="2.5" id="orbit-circle"/>
-          <g id="orbit-point" transform="rotate(43 300 300)"><path d="M300 300V58" id="radius-line" stroke="#ff5226" stroke-width="1.5"/>
-            <circle cx="300" cy="67" r="9" fill="#ff5226" stroke="#fff" stroke-width="3" id="orbit-dot"/></g>
-        </svg>
+      <div class="region-model-wrap">
+        <div class="region-model-head">
+          <span class="mono">Lunar south-pole terrain</span>
+          <button id="region-reset" class="region-reset mono" type="button" disabled>Show full map</button>
+        </div>
+        <div class="region-model" id="region-model" role="group" aria-label="NASA map of Artemis III candidate regions">
+          <div class="region-model-art" id="region-model-art">
+            <img src="media/artemis-iii-regions.jpg" loading="lazy" decoding="async" width="1430" height="1105" alt="NASA lunar south-pole terrain mosaic showing the nine candidate landing regions outlined in yellow.">
+            <svg class="region-leaders" viewBox="0 0 1430 1105" aria-hidden="true"><path d="M958 340H1009M1105 370H1047"/></svg>
+            <button class="region-poi" type="button" data-region="cabeus-b" data-x="7.3" data-y="46.4" style="--x:7.3%;--y:46.4%" aria-label="Peak near Cabeus B" aria-controls="region-detail" aria-pressed="true"><span aria-hidden="true">01</span></button>
+            <button class="region-poi" type="button" data-region="haworth" data-x="42.7" data-y="39.6" style="--x:42.7%;--y:39.6%" aria-label="Haworth" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">02</span></button>
+            <button class="region-poi" type="button" data-region="malapert" data-x="52.1" data-y="29.6" style="--x:52.1%;--y:29.6%" aria-label="Malapert Massif" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">03</span></button>
+            <button class="region-poi" type="button" data-region="mouton-plateau" data-x="74.1" data-y="20.8" style="--x:74.1%;--y:20.8%" aria-label="Mons Mouton Plateau" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">04</span></button>
+            <button class="region-poi" type="button" data-region="mouton" data-x="70.6" data-y="30.8" style="--x:67%;--y:30.8%;--mobile-x:63.5%;--mobile-y:30.8%" aria-label="Mons Mouton" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">05</span></button>
+            <button class="region-poi" type="button" data-region="nobile-1" data-x="73.2" data-y="33.5" style="--x:77.3%;--y:33.5%;--mobile-x:81.5%;--mobile-y:33.5%" aria-label="Nobile Rim 1" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">06</span></button>
+            <button class="region-poi" type="button" data-region="nobile-2" data-x="91.6" data-y="38.1" style="--x:91.6%;--y:38.1%" aria-label="Nobile Rim 2" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">07</span></button>
+            <button class="region-poi" type="button" data-region="gerlache-2" data-x="40.1" data-y="61.6" style="--x:40.1%;--y:61.6%" aria-label="de Gerlache Rim 2" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">08</span></button>
+            <button class="region-poi" type="button" data-region="slater" data-x="69.7" data-y="85.3" style="--x:69.7%;--y:85.3%" aria-label="Slater Plain" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">09</span></button>
+          </div>
+        </div>
+        <p class="region-map-note mono">Select a point to zoom into its candidate region</p>
+        <p class="region-credit mono">Map: NASA / GSFC / ASU / JSC / AGDT</p>
+        <a class="region-report mono" href="https://ntrs.nasa.gov/citations/20250011660" target="_blank" rel="noreferrer">NASA technical site-selection summary <span aria-hidden="true">↗</span></a>
       </div>
-      <dl class="readings">
-        <div><dt class="mono">Orbital speed</dt><dd><span id="v">1,633.5</span> <small>m/s</small></dd></div>
-        <div><dt class="mono">Local gravity</dt><dd><span id="g">1.452</span> <small>m/s²</small></dd></div>
-        <div><dt class="mono">Orbital period</dt><dd><span id="t">117.79</span> <small>min</small></dd></div>
-      </dl>
     </div>
   </section>
   <section id="roadmap" data-chapter="Roadmap" aria-labelledby="map-title">

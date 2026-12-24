@@ -590,3 +590,7 @@ P36   Moments before LOS
     Film      01:37.833–01:41.403    Closing photograph, including its fade to black
     Catalog   https://images.nasa.gov/details/art002e021169
     Media     https://images-assets.nasa.gov/image/art002e021169/art002e021169~large.jpg
+
+Candidate regions map
+    Credit    NASA/GSFC/ASU/JSC/AGDT
+    Source    https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/
