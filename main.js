@@ -274,15 +274,15 @@
   });
 
   const regions=[
-    ['cabeus-b','Peak near Cabeus B','A high point near Cabeus B crater.'],
-    ['haworth','Haworth','An area around Haworth crater.'],
-    ['malapert','Malapert Massif','A mountainous massif in the polar highlands.'],
-    ['mouton-plateau','Mons Mouton Plateau','A plateau in the Mons Mouton highlands.'],
-    ['mouton','Mons Mouton','A separate candidate area near Mons Mouton.'],
-    ['nobile-1','Nobile Rim 1','A candidate area along the Nobile crater rim.'],
-    ['nobile-2','Nobile Rim 2','A second candidate region on the Nobile crater rim.'],
-    ['gerlache-2','de Gerlache Rim 2','A candidate area on the de Gerlache crater rim.'],
-    ['slater','Slater Plain','A plain in the lunar south-polar terrain.']
+    {id:'cabeus-b',name:'Peak near Cabeus B',terrain:'A high point near Cabeus B crater.',latitude:83.65,longitude:-68.73},
+    {id:'haworth',name:'Haworth',terrain:'An area around Haworth crater.',latitude:86.77,longitude:-22.62},
+    {id:'malapert',name:'Malapert Massif',terrain:'A mountainous massif in the polar highlands.',latitude:85.99,longitude:-0.24},
+    {id:'mouton-plateau',name:'Mons Mouton Plateau',terrain:'A plateau in the Mons Mouton highlands.',latitude:84.30,longitude:30.60},
+    {id:'mouton',name:'Mons Mouton',terrain:'A separate candidate area near Mons Mouton.',latitude:85.42,longitude:31.68},
+    {id:'nobile-1',name:'Nobile Rim 1',terrain:'A candidate area along the Nobile crater rim.',latitude:85.43,longitude:37.33},
+    {id:'nobile-2',name:'Nobile Rim 2',terrain:'A second candidate region on the Nobile crater rim.',latitude:83.95,longitude:58.79},
+    {id:'gerlache-2',name:'de Gerlache Rim 2',terrain:'A candidate area on the de Gerlache crater rim.',latitude:88.23,longitude:-65.11},
+    {id:'slater',name:'Slater Plain',terrain:'A plain in the lunar south-polar terrain.',latitude:87.17,longitude:125.46}
   ];
   const regionMap=$('#region-model');
   const regionMapArt=$('#region-model-art');
@@ -298,22 +298,31 @@
     regionMap.classList.add('is-zoomed');
     regionReset.disabled=false;
   }
-  function selectRegion(marker){
-    const index=regions.findIndex(([id])=>id===marker.dataset.region);
-    if(index<0)return;
-    const [,name,terrain]=regions[index];
-    regionMarkers.forEach(button=>button.setAttribute('aria-pressed',String(button===marker)));
-    $('#region-index').textContent='Region '+String(index+1).padStart(2,'0')+' / 09';
-    $('#region-name').textContent=name;
-    $('#region-description').textContent=terrain;
-    zoomToRegion(marker);
-  }
-  regionMarkers.forEach(marker=>marker.addEventListener('click',()=>selectRegion(marker)));
-  regionReset.addEventListener('click',()=>{
+  function resetRegionMap(){
     regionMapArt.style.transform='';
     regionMap.classList.remove('is-zoomed');
     regionReset.disabled=true;
-  });
+  }
+  function selectRegion(marker){
+    if(regionMap.classList.contains('is-zoomed') && marker.getAttribute('aria-pressed')==='true'){
+      resetRegionMap();
+      return;
+    }
+    const index=regions.findIndex(region=>region.id===marker.dataset.region);
+    if(index<0)return;
+    const region=regions[index];
+    regionMarkers.forEach(button=>button.setAttribute('aria-pressed',String(button===marker)));
+    $('#region-index').textContent='Region '+String(index+1).padStart(2,'0')+' / 09';
+    $('#region-name').textContent=region.name;
+    $('#region-description').textContent=region.terrain;
+    $('#region-latitude').textContent=region.latitude.toFixed(2)+'° S';
+    $('#region-longitude').textContent=Math.abs(region.longitude).toFixed(2)+'° '+(region.longitude<0?'W':'E');
+    const poleDistance=(90-region.latitude)*Math.PI/180*1737.4;
+    $('#region-pole-distance').textContent=Math.round(poleDistance)+' km';
+    zoomToRegion(marker);
+  }
+  regionMarkers.forEach(marker=>marker.addEventListener('click',()=>selectRegion(marker)));
+  regionReset.addEventListener('click',resetRegionMap);
   $$('.plan-list details').forEach(block=>block.addEventListener('toggle',()=>{
     if(block.open && moving && !firstPass)block.lastElementChild.animate([{opacity:0,transform:'translateY(-9px)'},{opacity:1,transform:'none'}],{duration:285,easing:ease});
     resize();
