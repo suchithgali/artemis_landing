@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060708">
+<title>Perilune — Lunar Landing Simulator</title>
+<meta name="description" content="A flight through Suchith Gali’s concept for a lunar landing simulator, from a 100 km polar orbit to the Moon’s south pole. Explore the physics and watch the project film.">
+<meta property="og:title" content="Perilune — Lunar Landing Simulator">
+<meta property="og:description" content="100 km up. 1,634 m/s sideways. How do you land?">
+<meta property="og:image" content="media/perilune.jpg">
+<link rel="icon" href="brand/perilune.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="type/anton.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="type/ibm-plex-mono.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to mission</a>
+<header id="mast">
+  <a class="lockup" href="#mission" aria-label="Perilune home"><img alt="Perilune" width="625" height="108" src="brand/lockup.svg"></a>
+  <nav id="main-nav" aria-label="Chapters">
+    <a href="#mission" aria-current="location">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Orbit lab</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
+  </nav>
+  <div class="settings">
+    <button id="motion" class="mono" aria-pressed="true" aria-label="Motion" title="Toggle motion"><svg aria-hidden="true" viewBox="0 0 24 22" width="23" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 11h3M2 6h6M2 16h6M11 4l-1 5h6l-2 9 8-11h-6l1-3Z"/></svg><span>Motion <b>on</b></span></button>
+    <button id="open-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+  <div class="reading" aria-hidden="true"></div>
+</header>
+<nav id="mobile-nav" aria-label="Mobile chapters" hidden>
+  <a href="#mission">Mission</a><a href="#flight">Flight path</a><a href="#orbit">Orbit lab</a><a href="#roadmap">Roadmap</a><a href="#film">Film</a>
+  <span class="mono">A project by Suchith Gali</span>
+</nav>
+<main id="main">
+  <section class="hero" id="mission" data-chapter="Mission" aria-labelledby="title">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="scene" aria-hidden="true">
+      <div id="orb">
+        <img src="media/luna.webp" srcset="media/luna-sm.webp 1280w,media/luna.webp 2560w" sizes="(max-width:720px) 150vw, 83vw" fetchpriority="high" id="moon-texture" width="2560" height="2560" alt="">
+        <canvas id="moon" width="1" height="1"></canvas>
+      </div>
+      <svg class="track" id="track" viewBox="0 0 1000 1000" fill="none">
+        <defs>
+          <linearGradient id="hair" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#e8eef4" stop-opacity=".12"/><stop offset=".26" stop-color="#edf2ff" stop-opacity=".9"/><stop offset=".86" stop-color="#edf2ff" stop-opacity=".67"/><stop offset="1" stop-color="#edf2ff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="guide" d="M-90 444C-108 397 -52 338 57 284"/>
+        <path class="loop" d="M-90 444C-71 497 135 493 324.58 398.72C468 327 638 142 602 85" pathLength="1"/>
+        <path id="trail" d="M-90 444C-71 497 135 493 324.58 398.72" pathLength="1"/>
+        <circle id="sat" r="3.5" fill="white"/>
+      </svg>
+      <div class="locator">
+        <div class="reticle"><i></i><span></span></div>
+        <svg class="leader" viewBox="0 0 120 60" fill="none"><path d="M0 0L44 44H116" pathLength="1"/></svg>
+        <div class="pin-copy mono"><span>90°00′ S</span><b>South pole</b></div>
+      </div>
+    </div>
+    <div class="side-scale" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="hero-copy">
+      <p class="kicker mono"><span class="speed" aria-hidden="true"></span>Lunar landing simulator</p>
+      <h1 id="title" class="display" aria-label="Perilune"><span aria-hidden="true">Perilune</span></h1>
+      <p class="intro">From a 100 km polar orbit to a soft landing<br class="wide"> at the Moon’s south pole.</p>
+      <p class="perilune-note"><strong>Perilune</strong> is the lowest point in an orbit around the Moon—the point of closest approach.</p>
+      <a class="watch mono" href="media/trailer.mp4" data-play aria-haspopup="dialog"><svg viewBox="0 0 16 18" width="15" height="16" aria-hidden="true"><path d="M1 1L15 9 1 17Z"/></svg><span>Watch trailer</span><time datetime="PT103.236S">01:43</time></a>
+    </div>
+    <div class="hero-base mono">
+      <a href="#flight" class="descend"><span class="ticks" aria-hidden="true"></span>Scroll to descend</a>
+      <dl class="metrics" aria-label="Reference orbit">
+        <div><dt>Altitude</dt><dd>100 <span>km</span></dd></div>
+        <div><dt>Orbital speed</dt><dd>1,633.5 <span>m/s</span></dd></div>
+        <div><dt>Period</dt><dd>117.79 <span>min</span></dd></div>
+      </dl>
+    </div>
+  </section>
+  <div id="aperture" hidden aria-hidden="true"><strong class="display">Descent</strong></div>
+  <section id="flight" data-chapter="Flight path" aria-labelledby="flight-title">
+    <div class="cockpit">
+      <img loading="lazy" decoding="async" class="terrain" data-src="media/horizon.webp" width="2400" height="1450" alt="">
+      <div class="flight-stage" aria-hidden="true">
+        <svg class="plot" viewBox="0 0 900 760" fill="none">
+          <path stroke-dasharray="3 7" d="M20 120 Q350 52 555 293 T734 677"/>
+          <path class="plot-line" d="M20 120 Q350 52 555 293 T734 677" pathLength="1"/>
+          <circle id="craft-point" r="6" fill="#ff5226" stroke="none" cx="20" cy="120"/>
+          <path d="M714 677h40m-20-20v40"/>
+          <circle cx="734" cy="677" r="13"/>
+        </svg>
+        <div id="vessel"><img src="media/lander.webp" loading="lazy" width="512" height="512" alt=""><canvas width="512" height="512"></canvas></div>
+      </div>
+      <div class="flight-copy">
+        <h2 class="kicker mono" id="flight-title"><span class="speed"></span>Proposed flight path</h2>
+        <div class="phase" id="phase" aria-live="polite" aria-atomic="true">
+          <h3 class="display">Deorbit</h3>
+          <p>A short burn against the direction of travel lowers the orbit. The lander coasts toward the south pole.</p>
+        </div>
+      </div>
+      <div class="phase-controls" role="group" aria-label="Select flight phase">
+        <div class="progress"><i></i></div>
+        <button aria-pressed="true">Deorbit</button><button aria-pressed="false">Braking</button><button aria-pressed="false">Approach</button><button aria-pressed="false">Touchdown</button>
+      </div>
+    </div>
+  </section>
+  <section id="orbit" class="light" data-chapter="Orbit lab" aria-labelledby="lab-title">
+    <div class="lab-wrap">
+      <div class="lab-copy">
+        <p class="kicker mono"><span class="speed"></span>Interactive reference model</p>
+        <h2 id="lab-title" class="display sliced">Orbit lab</h2>
+        <p class="body-text">How fast do you need to move to stay in orbit? Change the altitude and see how speed and gravity respond.</p>
+        <div class="control">
+          <label for="height" class="mono">Altitude</label><output id="height-value" for="height">100 km</output>
+          <input id="height" type="range" min="20" max="400" step="1" value="100" aria-valuetext="100 kilometres">
+          <div class="control-labels mono"><span>20 km</span><button id="reset-orbit">Reset to 100 km</button><span>400 km</span></div>
+        </div>
+        <details class="derivation"><summary class="mono">Show the math</summary>
+          <div><p>For a circular orbit, gravity supplies the acceleration that curves the flight path. Set <i>v²/r = μ/r²</i> and solve for speed.</p>
+          <p class="equations">r = R + h &nbsp; · &nbsp; v = √(μ/r)<br>g = μ/r² &nbsp; · &nbsp; T = 2πr/v</p>
+          <p>Here <i>R</i> is the mean lunar radius, 1,737.4 km. The <a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noreferrer">lunar gravitational parameter</a> <i>μ</i> is 4,902.800118 km³/s². This reference assumes a spherical Moon, no thrust and no drag.</p></div>
+        </details>
+      </div>
+      <div class="diagram" aria-hidden="true">
+        <img src="media/orbit.webp" loading="lazy" decoding="async" width="1000" height="1000" alt="">
+        <svg viewBox="0 0 600 600" fill="none">
+          <circle cx="300" cy="300" r="279" stroke="#989892" stroke-dasharray="1 6"/>
+          <path d="M12 300H588M300 12V588" stroke="#1b1b1a" opacity=".32" stroke-dasharray="4 8"/>
+          <path d="M10 300H30M570 300H590M300 10V30M300 570V590" stroke="#1b1b1a" stroke-width="2"/>
+          <circle r="233" cx="300" cy="300" stroke="#ff5226" stroke-width="2.5" id="orbit-circle"/>
+          <g id="orbit-point" transform="rotate(43 300 300)"><path d="M300 300V58" id="radius-line" stroke="#ff5226" stroke-width="1.5"/>
+            <circle cx="300" cy="67" r="9" fill="#ff5226" stroke="#fff" stroke-width="3" id="orbit-dot"/></g>
+        </svg>
+      </div>
+      <dl class="readings">
+        <div><dt class="mono">Orbital speed</dt><dd><span id="v">1,633.5</span> <small>m/s</small></dd></div>
+        <div><dt class="mono">Local gravity</dt><dd><span id="g">1.452</span> <small>m/s²</small></dd></div>
+        <div><dt class="mono">Orbital period</dt><dd><span id="t">117.79</span> <small>min</small></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="roadmap" data-chapter="Roadmap" aria-labelledby="map-title">
+    <div class="plan-title">
+      <p class="kicker mono"><span class="speed"></span>Concept phase</p>
+      <h2 class="display sliced" id="map-title">Roadmap</h2>
+      <p class="body-text">I’m Suchith Gali. I plan to build Perilune in 14 milestones, testing each part of the simulator before moving on to the next.</p>
+      <p class="toolchain mono">Python <i></i> ROS 2 <i></i> Gazebo</p>
+    </div>
+    <div class="plan-list">
+      <details open>
+        <summary><span class="mono">01 – 03</span>Foundations</summary>
+        <ol>
+          <li><h3>Engineering setup</h3>Check lunar calculations in Python and verify that the Gazebo clock reaches ROS 2.</li>
+          <li><h3>Reference frames</h3>Transform known vectors between inertial, Moon-fixed, local and spacecraft coordinates.</li>
+          <li><h3>Vertical landing</h3>Match free fall against the equations, then brake to a stop with a finite fuel supply.</li>
+        </ol>
+      </details>
+      <details>
+        <summary><span class="mono">04 – 06</span>Flight dynamics</summary>
+        <ol start="4">
+          <li><h3>Orbital flight</h3>Hold a polar orbit in three dimensions and compare a simulated deorbit burn with the predicted change in velocity.</li>
+          <li><h3>Six degrees of freedom</h3>Test translation and rotation as propellant use changes mass and inertia.</li>
+          <li><h3>Physics integration</h3>Compare Gazebo trajectories against an independent Python model under the same forces.</li>
+        </ol>
+      </details>
+      <details>
+        <summary><span class="mono">07 – 11</span>Terrain &amp; control</summary>
+        <ol start="7">
+          <li><h3>South pole terrain</h3>Check map elevations against the ground the simulated landing legs will actually touch.</li>
+          <li><h3>Manual flight</h3>Map an Xbox controller to throttle and thrusters. Test actuator limits and loss of input.</li>
+          <li><h3>Navigation</h3>Estimate position, velocity and attitude from noisy inertial and range data. Compare those estimates with the simulated state.</li>
+          <li><h3>Guidance</h3>Plan a powered descent that respects fuel, thrust and tilt limits.</li>
+          <li><h3>Attitude control</h3>Test whether thrusters can correct orientation errors and recover after reaching their limits.</li>
+        </ol>
+      </details>
+      <details>
+        <summary><span class="mono">12 – 14</span>Touchdown &amp; tests</summary>
+        <ol start="12">
+          <li><h3>Full mission</h3>Connect every flight phase, record transitions and allow manual takeover on approach.</li>
+          <li><h3>Surface contact</h3>Measure landing speeds and test whether the legs support the craft on a slope after engine cutoff.</li>
+          <li><h3>Verification</h3>Vary conditions in Monte Carlo trials, refine the gravity model and publish reproducible test results.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section id="film" data-chapter="Film" aria-labelledby="film-title">
+    <img src="media/ignition.webp" alt="Artemis II at liftoff" loading="lazy" width="1920" height="1280">
+    <div>
+      <p class="kicker mono"><span class="speed"></span>Project film &nbsp;/&nbsp; 01:43</p>
+      <h2 id="film-title" class="display sliced">South Pole</h2>
+      <p class="body-text">The Artemis II flight inspired this vision of a lunar landing simulator. The touchdown is a concept animation.</p>
+      <a href="media/trailer.mp4" data-play class="watch mono" aria-haspopup="dialog"><svg viewBox="0 0 16 18" width="15" height="16" aria-hidden="true"><path d="M1 1L15 9 1 17Z"/></svg><span>Play full film</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot-main">
+    <img src="brand/lockup.svg" width="625" height="108" alt="Perilune">
+    <a href="media/credits.txt" target="_blank" rel="noopener">Media credits</a>
+    <a href="brand/perilune-kit.zip" download>Logo kit</a>
+    <a href="#mission">Back to top</a>
+  </div>
+  <div class="foot-note"><p>An independent project by Suchith Gali. No NASA affiliation or endorsement.</p><p>Lunar data courtesy of <a href="https://science.nasa.gov/svs/cgi-moon-kit/" target="_blank" rel="noreferrer">NASA Goddard</a>.</p></div>
+</footer>
+<dialog id="theater" aria-label="South Pole project film">
+  <div class="screen">
+    <div class="film-top"><span class="mono">Perilune &nbsp;/&nbsp; South Pole</span><button id="close" autofocus aria-label="Close film"><span class="mono">Close</span><i></i></button></div>
+    <video id="player" controls playsinline preload="none" aria-label="Full project trailer, 1 minute 43 seconds. Dialogue captions are embedded."><track kind="subtitles" label="English (also on screen)" srclang="en" src="media/trailer.vtt"></video>
+    <div class="film-bottom"><a href="media/credits.txt" target="_blank" rel="noopener">Film credits</a><a href="media/trailer.mp4" download>Download film</a></div>
+    <p class="film-error" role="status" hidden>The player couldn’t load the video. Use “Download film” to open it directly.</p>
+  </div>
+</dialog>
+<div class="wipe" aria-hidden="true"><div></div><div></div><div></div><div></div><strong class="display"></strong></div>
+</body>
+</html>

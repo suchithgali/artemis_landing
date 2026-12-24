@@ -42,3 +42,6 @@ The 3D interface will be available at \`http://localhost:3000\`.
 ## API Documentation
 Once the backend is running, the auto-generated Swagger documentation is available at:
 \`http://localhost:8000/docs\`
+
+## Perilune Website
+This website was co-developed with the help of Codex.

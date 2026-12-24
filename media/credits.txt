@@ -1,0 +1,592 @@
+PERILUNE   /   WEBSITE AND FILM CREDITS
+
+Website and independent concept by Suchith Gali.
+The Moon, relief mesh and lunar horizon use the NASA CGI Moon Kit in entry 03.
+The spacecraft uses custom renders from the project trailer.
+The film poster uses the NASA Artemis II launch photograph in entry P05.
+The orbital reference follows the values and assumptions in entry 04.
+This private website contains a full length, bandwidth-optimized copy of
+edition 01. Edition 02 is credited for reference and is separate from the site.
+The credits below retain the original production filenames and the two cuts.
+See the accompanying font licenses for Anton, Inter Tight and IBM Plex Mono.
+
+LUNAR SOUTH POLE LANDING SIMULATOR
+Project announcement   /   Suchith Gali
+Media credits and timecodes
+
+01   Artemis II - Project Trailer.mp4
+     1920 × 1080  ·  30 fps  ·  3,097 frames  ·  01:43.236
+02   Lunar Lander GNC - Project Teaser.mp4
+     1920 × 1080  ·  30 fps  ·  780 frames  ·  00:26.000
+
+Both films introduce a proposed independent software project. The landing is a
+concept sequence. No simulator screen capture, working flight system or completed
+test is represented. The independent lander and verification plan belong to the
+project concept. Artemis II and its crew are the inspiration for the longer cut.
+The mission went around the Moon and returned to Earth.
+
+Film times refer to edition 01. Short times refer to edition 02. Ranges give the
+first included and first excluded frame boundaries in minutes, seconds and
+milliseconds. Source times refer to the original downloads. Playback speeds are
+listed where changed. The original speech often continues across picture cuts.
+The long trailer uses 10 NASA videos, 36 individual photographs or scans and
+11 mission recording sources. All 38 spoken caption cues are in the picture.
+The long version ends with 01:43.233 of picture and 01:43.236 of sound.
+
+Sharing and permissions
+───────────────────────
+The longer film is for private review. It includes Hans Zimmer’s recording and
+identifiable personnel. Confirm music and promotional-use permissions before
+public use. No speaker, agency or astronaut endorses the project.
+    https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+The short version uses an original instrumental, electronic effects, the
+user-supplied intro, independently rendered spacecraft and lunar map data.
+It omits the Zimmer recording, the mission broadcasts and crew photographs.
+This source list gives provenance only.
+
+Original material, local media and scientific data
+──────────────────────────────────────────────────
+01   Intro and landing concept   /   both editions
+    Source    Lunar Landing/Lunar Landing - ProRes HQ.mov
+    Film      00:00.000–00:02.167    Terminal and rocket equation
+    Film      00:02.167–00:03.900    Circular orbit notebook page
+    Film      00:03.900–00:08.200    Rendered Moon and south pole marker
+    Film      00:08.200–00:13.433    Engine, powered descent and footpad contact
+    Film      00:13.433–00:18.500    Sunrise, new project title and concept credit
+    The terminal and sunrise use the original intro. The spacecraft, engine,
+    pad and local ground were modeled for the film. The last few meters use
+    an illustrative constant net deceleration of 1 m/s² until vertical motion
+    stops. Terrain under the feet is artistic and represents no surveyed site.
+
+02   User-supplied terminal imagery and electronic sounds   /   both editions
+    Source    Pulsing_cursor_in_dark_terminal_267c499a.mp4
+    The original terminal imagery is part of the composite intro. Short audio
+    excerpts are separately filtered and mixed. These are the main effects cues.
+    Film      00:00.000–00:00.700    Source 00:00.000–00:00.700
+    Film      00:01.360–00:04.190    Source 00:01.000–00:03.830
+    Film      00:05.140–00:06.920    Source 00:06.130–00:07.910
+    Film      00:06.661–00:07.151    Source 00:00.050–00:00.540
+    Film      00:07.480–00:08.200    Source 00:02.800–00:03.520
+
+03   CGI Moon Kit   /   both editions
+    Credit    Ernie Wright, NASA Goddard Space Flight Center, Scientific Visualization Studio
+    Catalog   https://svs.gsfc.nasa.gov/4720/
+    Catalog   https://science.nasa.gov/svs/cgi-moon-kit/
+    Color     Lunar Reconnaissance Orbiter Camera, NASA/GSFC/Arizona State University
+    Media     https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_poles_8k.tif
+    Height    Lunar Orbiter Laser Altimeter, NASA/GSFC/MIT
+    Media     https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_64_uint.tif
+    Assets    moon.tif and elevation.tif, as named for the intro
+    Custom renders of the globe, polar orbit diagram and horizon use these data.
+
+04   Project proposal and original illustrations   /   both editions
+    Source    Suchith Gali, Full project roadmap, user-supplied text, 14 milestones
+    Source    lunar-lander/config/constants.json and scripts/orbit_sanity.py
+    JPL       https://ssd.jpl.nasa.gov/astro_par.html
+    Film      00:23.167–00:27.400    Polar orbit above a moving lunar horizon
+    Film      00:49.267–00:53.567    Polar relief and elevation contours
+    Film      00:59.367–01:03.467    Flight dynamics notebook page
+    Film      01:03.467–01:07.600    Proposed navigation, guidance and control
+    Film      01:18.433–01:23.000    Xbox manual takeover design sketch
+    Film      01:31.967–01:36.400    Touchdown and proposed Monte Carlo test plan
+    Film      01:37.833–01:43.233    Suchith Gali project credit over P36, then black
+
+    For the initial question, the Moon is a sphere with mean radius 1,737,400 m,
+    gravitational parameter 4.902800118 × 10¹² m³/s² and orbit altitude 100,000 m.
+    At radius 1,837,400 m the circular speed is √(μ/r) = 1,633.504134 m/s.
+    The display rounds that to 1,634 m/s. It describes tangential orbital speed.
+    The polar plate projects the elevation data in source 03 around 90° S.
+    It uses shaded relief with illustrative lighting, smoothed 500 m contours
+    and 30 km radial intervals. Its center denotes the pole, not a chosen site.
+    The project notebook pages use halftone views of the film’s 3D spacecraft.
+    The controller is an original drawing. The separate mission sketch was
+    made by Christina Koch and is credited below in P19.
+
+    The film groups the proposed work into a few questions. The full plan is
+    included here so the concept sequences can be traced to the roadmap.
+       01   Establish lunar reference calculations and a Gazebo to ROS 2 clock.
+       02   Check inertial, rotating, local and body frame transformations.
+       03   Model one-axis braking with finite fuel.
+       04   Model polar orbit and deorbit burns in three translational axes.
+       05   Add rotation, changing mass and inertia for six degrees of freedom.
+       06   Compare Gazebo dynamics with an independent Python model.
+       07   Check terrain heights and collision geometry near the south pole.
+       08   Map Xbox controls to throttle and attitude thrusters.
+       09   Estimate motion from noisy sensors and compare it with reference truth.
+       10   Guide the descent within fuel, thrust and attitude limits.
+       11   Control orientation and recover from actuator saturation.
+       12   Integrate deorbit through final approach and allow manual takeover.
+       13   Test touchdown, engine cutoff and stability on slopes.
+       14   Run convergence and Monte Carlo studies and document design evidence.
+    Fuel load and slope are illustrative trial variables for the trailer.
+
+05   Original sound design   /   both editions
+    Source    Lunar Landing/Studio/assets/music-18.5s-f8d9aa880b7c.wav
+    Credit    OpenAI Sound. Original terminal, spacecraft and landing effects.
+    Film      00:00.000–00:01.819    Source 00:00.000–00:01.819
+    Film      00:01.860–00:02.670    Source 00:01.820–00:02.630
+    Film      00:03.313–00:07.193    Source 00:02.630–00:06.510
+    Film      00:08.126–00:13.246    Source 00:08.120–00:13.240
+    Film      00:12.676–00:15.926    Source 00:13.330–00:16.580
+
+06   Cornfield Chase   /   edition 01 only
+    Artist    Hans Zimmer
+    Album     Interstellar (Original Motion Picture Soundtrack) [Expanded Edition]
+    Film      00:00.000–01:43.236    Source 00:20.533–02:03.769
+    Source    Hans Zimmer - Cornfield Chase.mp3 (user-supplied local copy)
+    The excerpt is gain-automated under the speech and faded at the end.
+
+07   Original intro instrumental   /   edition 02 only
+    Source    Lunar Landing/Studio/assets/music-18.5s-1c6a46df9257.wav
+    Credit    OpenAI Sound. Original instrumental from the intro, retimed for 26 seconds.
+    The short edit uses selected terminal and effects cues, with additional
+    keyboard details from source 02. It has no spoken narration.
+    Short     00:00.000–00:02.167    Terminal and rocket equation
+    Short     00:02.167–00:06.400    Orbital speed and moving Moon
+    Short     00:06.400–00:09.400    Planned flight model
+    Short     00:09.400–00:12.667    GNC concept in orbit
+    Short     00:12.667–00:15.400    Xbox manual takeover
+    Short     00:15.400–00:16.233    Ignition
+    Short     00:16.233–00:18.700    Powered approach
+    Short     00:18.700–00:20.600    Touchdown
+    Short     00:20.600–00:26.000    Concept credit over the Moon
+
+08   Apollo editing reference   /   analysis only
+    Source    the_landing.mp4, supplied locally
+    Review    Apollo reference - frame analysis.csv
+    All 3,097 frames were measured for brightness, frame-to-frame change,
+    contrast and caption color. Audio levels were sampled per picture frame.
+    Cut flags are automated candidates and can include movement. The Artemis
+    edit follows the film gate, captions, pacing and major montage beats.
+    No Apollo picture, Kennedy speech, watermark or music was sampled into either edit.
+
+Mission voices and launch sound   /   edition 01
+────────────────────────────────────────────────
+NASA Artemis Audio   https://www.nasa.gov/artemisaudio/
+
+A01   Victor Glover, Artemis II pilot
+    NASA      Artemis II Crew: Pilot Victor Glover
+    Film      00:00.460–00:11.030    Source 00:00.000–00:10.570
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/victor-glover-clip-exploring-is-who-we-are.mp3
+
+A02   Reid Wiseman, Artemis II commander
+    NASA      Artemis II Crew: Commander Reid Wiseman
+    Film      00:12.300–00:15.717    Source 00:00.000–00:03.417
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/reid-wiseman-clip-artemis-builds-on-a-solid-legacy.mp3
+
+A03   Charlie Blackwell-Thompson, Artemis II launch director
+    NASA      Artemis II Launch: Launch Director Message
+    Film      00:17.000–00:21.910    Source 00:18.270–00:23.180
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-launch-launch-director-message.mp3
+
+A04   Derrol Nail, NASA launch commentary and rocket sound
+    NASA      Artemis II Launch: Liftoff!
+    Film      00:26.840–00:42.790    Source 00:00.000–00:15.950
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-liftoff.mp3
+
+A05   Reid Wiseman, Artemis II commander
+    NASA      Artemis II Launch: Beautiful Moonrise and We’re Headed Right At It
+    Film      00:41.870–00:47.010    Source 00:05.140–00:10.280
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-launch-beautiful-moonrise-and-were-headed-right-at-it.mp3
+
+A06   Victor Glover, Artemis II pilot, observing the lunar terminator
+    NASA      Artemis II Lunar Flyby: The Terminator
+    Film      00:47.800–00:53.865    Source 00:24.450–00:30.515
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/victor-the-terminator.wav
+
+A07   President Donald J. Trump, on the call to Orion after the flyby
+    NASA      Artemis II Crew Discusses Mission with President Donald J. Trump
+    Film      00:54.880–00:56.387    Source 01:06.360–01:07.867
+    Picture   V08 below
+    Catalog   https://images.nasa.gov/details/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump
+    Media     https://images-assets.nasa.gov/video/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump~medium.mp4
+
+A08   Christina Koch, Artemis II mission specialist, after reacquisition of signal
+    NASA      Artemis II Lunar Flyby: We Will Always Choose Each Other
+    Film      00:56.970–01:08.035    Source 00:33.950–00:45.015
+    Film      01:08.370–01:15.610    Source 00:48.840–00:56.080
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-we-will-explore.wav
+
+A09   Mission Control in Houston and Orion, post-blackout communications check
+    NASA      Artemis II Splashdown: Splashdown Confirmed (Extended Version)
+    Film      01:16.600–01:19.510    Source 00:00.290–00:03.200
+    Film      01:20.180–01:22.930    Source 00:05.360–00:08.110
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-splashdown-extended.mp3
+
+A10   Orion and NASA broadcast commentary at splashdown
+    NASA      Artemis II Splashdown: Splashdown Confirmed
+    Film      01:26.730–01:31.399    Source 00:01.867–00:06.536
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-splashdown-shorter.mp3
+
+A11   Jeremy Hansen, Canadian Space Agency mission specialist, after the translunar injection burn
+    NASA      Artemis II In-Flight: Humanity Has Shown What We Are Capable Of
+    Film      01:33.880–01:37.025    Source 00:35.430–00:38.575
+    Catalog   https://www.nasa.gov/artemisaudio/
+    Media     https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-humanity-has-shown-what-we-are-capable-of.mp3
+
+Context for speaker identification and chronology
+    https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/
+    https://www.nasa.gov/podcasts/curious-universe/artemis-ii-circles-moon/
+    https://www.nasa.gov/podcasts/curious-universe/artemis-ii-how-nasas-moon-mission-returns-to-earth/
+    https://www.nasa.gov/artemis-ii-multimedia/
+
+Moving images   /   edition 01
+──────────────────────────────
+V01   Artemis II Full Moon and Sunrise at LC 39B - Timelapse
+    Credit    NASA/Ben Smegelsky  ·  2026-02-01
+    NASA ID   KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703
+    Film      00:18.500–00:20.367    Source 00:13.700–00:15.567
+    Catalog   https://images.nasa.gov/details/KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703
+    Media     https://images-assets.nasa.gov/video/KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703/KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703~large.mp4
+
+V02   Artemis II Terminal Count Simulation
+    Credit    NASA/Glenn Benson  ·  2026-01-14
+    NASA ID   KSC-20260114-MH-GEB01-0002-Artemis_II_Terminal_Count_Simulation_LCC-M18704
+    Film      00:21.967–00:22.300    Source 00:41.000–00:41.333
+    Film      00:29.533–00:30.233    Source 02:24.960–02:25.660
+    Catalog   https://images.nasa.gov/details/KSC-20260114-MH-GEB01-0002-Artemis_II_Terminal_Count_Simulation_LCC-M18704
+    Media     https://images-assets.nasa.gov/video/KSC-20260114-MH-GEB01-0002-Artemis_II_Terminal_Count_Simulation_LCC-M18704/KSC-20260114-MH-GEB01-0002-Artemis_II_Terminal_Count_Simulation_LCC-M18704~large.mp4
+
+V03   Artemis II Crew Lunar Flyby Photography Training
+    Credit    NASA Johnson Space Center  ·  2026-01-27
+    NASA ID   jsc2026m000006-Artemis_II_Lunar_Flyby_Photography_Training
+    Film      00:22.300–00:22.500    Source 02:07.100–02:07.300
+    Film      00:22.500–00:23.167    Source 04:14.600–04:15.267
+    Catalog   https://images.nasa.gov/details/jsc2026m000006-Artemis_II_Lunar_Flyby_Photography_Training
+    Media     https://images-assets.nasa.gov/video/jsc2026m000006-Artemis_II_Lunar_Flyby_Photography_Training/jsc2026m000006-Artemis_II_Lunar_Flyby_Photography_Training~medium.mp4
+
+V04   Artemis II Rollout Timelapse
+    Credit    NASA/Brandon Hancock  ·  2026-01-17
+    NASA ID   KSC-01172026-Artemis II_Rollout_Timelapse
+    Film      00:27.400–00:28.133    Source 03:48.870–03:50.483 at 2.2×
+    Catalog   https://images.nasa.gov/details/KSC-01172026-Artemis%20II_Rollout_Timelapse
+    Media     https://images-assets.nasa.gov/video/KSC-01172026-Artemis%20II_Rollout_Timelapse/KSC-01172026-Artemis%20II_Rollout_Timelapse~large.mp4
+
+V05   Artemis II launch live | Artemis-2-launch-long-1080.mp4
+    Credit    NASA Scientific Visualization Studio, ID 31385  ·  2026-04-01
+    Film      00:30.233–00:30.900    Source 00:07.180–00:07.847
+    Film      00:30.900–00:31.667    Source 00:13.120–00:13.887
+    Film      00:31.667–00:32.333    Source 00:18.330–00:18.997
+    Film      00:33.233–00:33.400    Source 00:24.300–00:24.467
+    Film      00:33.767–00:34.467    Source 00:22.700–00:23.400
+    Film      00:35.867–00:36.567    Source 00:47.230–00:47.930
+    Film      00:36.567–00:36.900    Source 00:56.100–00:56.433
+    Film      00:36.900–00:37.300    Source 01:31.420–01:31.820
+    Film      00:37.300–00:37.900    Source 01:59.260–01:59.860
+    Film      00:37.900–00:38.700    Source 02:24.480–02:25.280
+    Film      00:38.700–00:39.433    Source 02:39.840–02:40.573
+    Film      00:39.433–00:40.100    Source 03:19.000–03:19.667
+    Catalog   https://svs.gsfc.nasa.gov/31385/
+    Media     https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031300/a031385/Artemis-2-launch-long-1080.mp4
+
+V06   Artemis II Launch from OSB II Balcony - Slo Mo
+    Credit    NASA/Brandon Hancock  ·  2026-04-01
+    NASA ID   KSC-04012026-C4829
+    Film      00:32.333–00:33.033    Source 00:41.570–00:43.250 at 2.4×
+    Film      00:33.600–00:33.767    Source 01:06.500–01:06.667
+    Film      00:34.467–00:35.167    Source 00:58.200–00:59.390 at 1.7×
+    Catalog   https://images.nasa.gov/details/KSC-04012026-C4829
+    Media     https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~large.mp4
+
+V07   Artemis II Upper Stage Separation
+    Credit    NASA  ·  2026-04-01
+    NASA ID   cmasaw1_20260402015754_3
+    Film      00:40.100–00:40.833    Source 00:01.940–00:03.773 at 2.5×
+    Film      00:40.833–00:41.500    Source 00:04.640–00:05.973 at 2×
+    Catalog   https://images.nasa.gov/details/cmasaw1_20260402015754_3
+    Media     https://images-assets.nasa.gov/video/cmasaw1_20260402015754_3/cmasaw1_20260402015754_3~large.mp4
+
+V08   Artemis II Crew Discusses Mission with President Donald J. Trump
+    Credit    NASA  ·  2026-04-07
+    NASA ID   jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump
+    Film      00:54.567–00:55.833    Source 01:06.047–01:07.314
+    Catalog   https://images.nasa.gov/details/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump
+    Media     https://images-assets.nasa.gov/video/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump/jsc2026m000074_ArtemisIICrewDiscussesMissionwithPresidentDonaldJTrump~medium.mp4
+
+V09   Artemis II Orion Mission Evaluation Room Team During Splashdown
+    Credit    NASA/Rad Sinyak  ·  2026-04-10
+    NASA ID   jsc2026m000354-Artemis-II-Orion-Mission-Evaluation-Room-Team-During-Splashdown
+    Film      01:16.300–01:16.833    Source 01:30.760–01:31.293
+    Film      01:17.367–01:17.900    Source 00:30.410–00:30.943
+    Film      01:17.900–01:18.433    Source 01:11.220–01:11.753
+    Film      01:23.000–01:23.667    Source 00:53.110–00:53.777
+    Film      01:25.100–01:25.833    Source 01:55.120–01:55.853
+    Film      01:27.200–01:28.667    Source 02:26.070–02:27.537
+    Film      01:31.467–01:31.967    Source 02:09.650–02:10.150
+    Catalog   https://images.nasa.gov/details/jsc2026m000354-Artemis-II-Orion-Mission-Evaluation-Room-Team-During-Splashdown
+    Media     https://images-assets.nasa.gov/video/jsc2026m000354-Artemis-II-Orion-Mission-Evaluation-Room-Team-During-Splashdown/jsc2026m000354-Artemis-II-Orion-Mission-Evaluation-Room-Team-During-Splashdown~large.mp4
+
+V10   Artemis II parachutes at splashdown
+    Credit    NASA  ·  2026-04-10
+    NASA ID   A2 chutes to splashdown
+    Film      01:24.400–01:25.100    Source 00:01.120–00:01.820
+    Film      01:25.833–01:27.200    Source 00:07.260–00:08.627
+    Catalog   https://images.nasa.gov/details/A2%20chutes%20to%20splashdown
+    Media     https://images-assets.nasa.gov/video/A2%20chutes%20to%20splashdown/A2%20chutes%20to%20splashdown~medium.mp4
+
+Photographs and crew drawing   /   edition 01
+─────────────────────────────────────────────
+P01   Artemis II walk out from O&C
+    Credit    NASA/Jim Ross  ·  2026-04-01
+    NASA ID   AFRC2026-0068-01
+    Film      00:20.367–00:21.967
+    Catalog   https://images.nasa.gov/details/AFRC2026-0068-01
+    Media     https://images-assets.nasa.gov/image/AFRC2026-0068-01/AFRC2026-0068-01~large.jpg
+
+P02   Artemis II Launch Day, Crew Suit-Up and Walkout
+    Credit    NASA/Kim Shiflett  ·  2026-04-01
+    NASA ID   KSC-20260401-PH-KLS01_0060
+    Film      00:28.133–00:28.800
+    Catalog   https://images.nasa.gov/details/KSC-20260401-PH-KLS01_0060
+    Media     https://images-assets.nasa.gov/image/KSC-20260401-PH-KLS01_0060/KSC-20260401-PH-KLS01_0060~large.jpg
+
+P03   Artemis II Launch Day, Crew Suit-Up and Walkout
+    Credit    NASA/Kim Shiflett  ·  2026-04-01
+    NASA ID   KSC-20260401-PH-KLS01_0175
+    Film      00:28.800–00:29.533
+    Catalog   https://images.nasa.gov/details/KSC-20260401-PH-KLS01_0175
+    Media     https://images-assets.nasa.gov/image/KSC-20260401-PH-KLS01_0175/KSC-20260401-PH-KLS01_0175~large.jpg
+
+P04   Artemis II launch
+    Credit    NASA/Michael DeMocker  ·  2026-04-01
+    NASA ID   SLS_MAF_20260401_ArtemisIILaunch_01
+    Film      00:33.033–00:33.233
+    Catalog   https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIILaunch_01
+    Media     https://images-assets.nasa.gov/image/SLS_MAF_20260401_ArtemisIILaunch_01/SLS_MAF_20260401_ArtemisIILaunch_01~large.jpg
+
+P05   Artemis II launch
+    Credit    NASA/Michael DeMocker  ·  2026-04-01
+    NASA ID   SLS_MAF_20260401_ArtemisIILaunch_05
+    Film      00:33.400–00:33.600
+    Catalog   https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIILaunch_05
+    Media     https://images-assets.nasa.gov/image/SLS_MAF_20260401_ArtemisIILaunch_05/SLS_MAF_20260401_ArtemisIILaunch_05~large.jpg
+
+P06   Artemis II Launch
+    Credit    NASA/Bill Ingalls  ·  2026-04-01
+    NASA ID   NHQ202604010310
+    Film      00:35.167–00:35.867
+    Film      01:37.400–01:37.667
+    Catalog   https://images.nasa.gov/details/NHQ202604010310
+    Media     https://images-assets.nasa.gov/image/NHQ202604010310/NHQ202604010310~large.jpg
+
+P07   Spaceship Earth
+    Credit    NASA  ·  2026-04-02
+    NASA ID   art002e008487
+    Film      00:41.500–00:42.167
+    Catalog   https://images.nasa.gov/details/art002e008487
+    Media     https://images-assets.nasa.gov/image/art002e008487/art002e008487~large.jpg
+
+P08   Artemis II Flight Control Team during Lunar Flyby
+    Credit    ROBERT MARKOWITZ NASA-JSC  ·  2026-04-06
+    NASA ID   jsc2026e021924
+    Film      00:42.167–00:42.900
+    Catalog   https://images.nasa.gov/details/jsc2026e021924
+    Media     https://images-assets.nasa.gov/image/jsc2026e021924/jsc2026e021924~large.jpg
+
+P09   Final Flyby Preparations
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e009294
+    Film      00:42.900–00:43.633
+    Catalog   https://images.nasa.gov/details/art002e009294
+    Media     https://images-assets.nasa.gov/image/art002e009294/art002e009294~large.jpg
+
+P10   Lunar Flyby Observations – NASA astronauts Victor Glover and Christina Koch
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e016247
+    Film      00:43.633–00:44.367
+    Catalog   https://images.nasa.gov/details/art002e016247
+    Media     https://images-assets.nasa.gov/image/art002e016247/art002e016247~large.jpg
+
+P11   Crescent Moon Ahead of Flyby
+    Credit    NASA  ·  2026-04-07
+    NASA ID   art002e019570
+    Film      00:44.367–00:45.767
+    Catalog   https://images.nasa.gov/details/art002e019570
+    Media     https://images-assets.nasa.gov/image/art002e019570/art002e019570~large.jpg
+
+P12   Artemis II Lunar Targeting Plan in Action -- art002e016186
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e016186
+    Film      00:45.767–00:46.433
+    Catalog   https://images.nasa.gov/details/art002e016186
+    Media     https://images-assets.nasa.gov/image/art002e016186/art002e016186~large.jpg
+
+P13   Approaching Lunar Flyby
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e024232
+    Film      00:46.433–00:47.167
+    Catalog   https://images.nasa.gov/details/art002e024232
+    Media     https://images-assets.nasa.gov/image/art002e024232/art002e024232~large.jpg
+
+P14   Framing the Shot
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e009292
+    Film      00:47.167–00:47.833
+    Catalog   https://images.nasa.gov/details/art002e009292
+    Media     https://images-assets.nasa.gov/image/art002e009292/art002e009292~large.jpg
+
+P15   Lunar Flyby Observations – NASA astronaut Victor Glover
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e016204
+    Film      00:47.833–00:49.267
+    Catalog   https://images.nasa.gov/details/art002e016204
+    Media     https://images-assets.nasa.gov/image/art002e016204/art002e016204~large.jpg
+
+P16   Artemis II in Eclipse
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e009301
+    Film      00:53.567–00:54.567
+    Film      00:56.000–00:56.167
+    Catalog   https://images.nasa.gov/details/art002e009301
+    Media     https://images-assets.nasa.gov/image/art002e009301/art002e009301~large.jpg
+
+P17   Solar Eclipse Emergence from Orion
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e009299
+    Film      00:55.833–00:56.000
+    Film      00:56.167–00:56.367
+    Catalog   https://images.nasa.gov/details/art002e009299
+    Media     https://images-assets.nasa.gov/image/art002e009299/art002e009299~large.jpg
+
+P18   Lunar Flyby Observations – NASA astronaut Christina Koch
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e016172
+    Film      00:56.367–00:57.133
+    Catalog   https://images.nasa.gov/details/art002e016172
+    Media     https://images-assets.nasa.gov/image/art002e016172/art002e016172~large.jpg
+
+P19   Christina Koch Sketch of Orientale Basin During Artemis II
+    Credit    NASA / Christina Koch, pencil sketch of Orientale Basin  ·  2026-04-06
+    NASA ID   art002e050885
+    Film      00:57.133–00:59.367
+    Catalog   https://images.nasa.gov/details/art002e050885
+    Media     https://images-assets.nasa.gov/image/art002e050885/art002e050885~large.jpg
+
+P20   Earthset Views
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e021007
+    Film      01:07.600–01:09.067
+    Catalog   https://images.nasa.gov/details/art002e021007
+    Media     https://images-assets.nasa.gov/image/art002e021007/art002e021007~large.jpg
+
+P21   Earthset on the Far Side
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e021219
+    Film      01:09.067–01:11.167
+    Catalog   https://images.nasa.gov/details/art002e021219
+    Media     https://images-assets.nasa.gov/image/art002e021219/art002e021219~large.jpg
+
+P22   A Breathtaking Earthset from Orion
+    Credit    NASA  ·  2026-04-06
+    NASA ID   art002e021278
+    Film      01:11.167–01:14.233
+    Catalog   https://images.nasa.gov/details/art002e021278
+    Media     https://images-assets.nasa.gov/image/art002e021278/art002e021278~large.jpg
+
+P23   Smiling Earth, Smiling Crew
+    Credit    NASA  ·  2026-04-08
+    NASA ID   art002e041711
+    Film      01:14.233–01:15.167
+    Catalog   https://images.nasa.gov/details/art002e041711
+    Media     https://images-assets.nasa.gov/image/art002e041711/art002e041711~large.jpg
+
+P24   Artemis II lunar science team celebrates lunar flyby -- jsc2026e020764
+    Credit    NASA (catalog credit NASA/PHOTO_ LUNA_POSADAS_N)  ·  2026-04-06
+    NASA ID   jsc2026e020764
+    Film      01:15.167–01:16.300
+    Catalog   https://images.nasa.gov/details/jsc2026e020764
+    Media     https://images-assets.nasa.gov/image/jsc2026e020764/jsc2026e020764~large.jpg
+
+P25   Artemis II Flight Control Team During Splashdown
+    Credit    ROBERT MARKOWITZ NASA-JSC  ·  2026-04-10
+    NASA ID   jsc2026e022251
+    Film      01:16.833–01:17.367
+    Catalog   https://images.nasa.gov/details/jsc2026e022251
+    Media     https://images-assets.nasa.gov/image/jsc2026e022251/jsc2026e022251~large.jpg
+
+P26   Artemis II Splashdown
+    Credit    NASA/Josh Valcarcel  ·  2026-04-10
+    NASA ID   KSC-20260410-PH-JNV01_0001
+    Film      01:23.667–01:24.400
+    Catalog   https://images.nasa.gov/details/KSC-20260410-PH-JNV01_0001
+    Media     https://images-assets.nasa.gov/image/KSC-20260410-PH-JNV01_0001/KSC-20260410-PH-JNV01_0001~large.jpg
+
+P27   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0232
+    Film      01:28.667–01:30.233
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0232
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0232/KSC-20260411-KED01-0232~large.jpg
+
+P28   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0234
+    Film      01:30.233–01:30.433
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0234
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0234/KSC-20260411-KED01-0234~large.jpg
+
+P29   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0236
+    Film      01:30.433–01:30.600
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0236
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0236/KSC-20260411-KED01-0236~large.jpg
+
+P30   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0268
+    Film      01:30.600–01:30.767
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0268
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0268/KSC-20260411-KED01-0268~large.jpg
+
+P31   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0270
+    Film      01:30.767–01:31.233
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0270
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0270/KSC-20260411-KED01-0270~large.jpg
+
+P32   Artemis II Splashdown and Recovery Operations
+    Credit    NASA/Kevin Davis  ·  2026-04-10
+    NASA ID   KSC-20260411-KED01-0435
+    Film      01:31.233–01:31.467
+    Catalog   https://images.nasa.gov/details/KSC-20260411-KED01-0435
+    Media     https://images-assets.nasa.gov/image/KSC-20260411-KED01-0435/KSC-20260411-KED01-0435~large.jpg
+
+P33   Artemis II Launch Day, Crew Suit-Up and Walkout
+    Credit    NASA/Kim Shiflett  ·  2026-04-01
+    NASA ID   KSC-20260401-PH-KLS01_0198
+    Film      01:36.400–01:37.100
+    Catalog   https://images.nasa.gov/details/KSC-20260401-PH-KLS01_0198
+    Media     https://images-assets.nasa.gov/image/KSC-20260401-PH-KLS01_0198/KSC-20260401-PH-KLS01_0198~large.jpg
+
+P34   Artemis II Launch
+    Credit    NASA/Bill Ingalls  ·  2026-04-01
+    NASA ID   NHQ202604010312
+    Film      01:37.100–01:37.400
+    Catalog   https://images.nasa.gov/details/NHQ202604010312
+    Media     https://images-assets.nasa.gov/image/NHQ202604010312/NHQ202604010312~large.jpg
+
+P35   Artemis II launch
+    Credit    NASA/Michael DeMocker  ·  2026-04-01
+    NASA ID   SLS_MAF_20260401_ArtemisIILaunch_08
+    Film      01:37.667–01:37.833
+    Catalog   https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIILaunch_08
+    Media     https://images-assets.nasa.gov/image/SLS_MAF_20260401_ArtemisIILaunch_08/SLS_MAF_20260401_ArtemisIILaunch_08~large.jpg
+
+P36   Moments before LOS
+    Credit    NASA, Artemis II crew  ·  2026-04-06
+    NASA ID   art002e021169
+    Film      01:37.833–01:41.403    Closing photograph, including its fade to black
+    Catalog   https://images.nasa.gov/details/art002e021169
+    Media     https://images-assets.nasa.gov/image/art002e021169/art002e021169~large.jpg
