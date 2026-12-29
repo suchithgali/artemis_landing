@@ -335,6 +335,7 @@
       const visible=depth>0&&(!zoomed||marker.getAttribute('aria-pressed')==='true');
       marker.style.opacity=visible?'1':'0';
       marker.style.pointerEvents=visible?'auto':'none';
+      marker.tabIndex=visible?0:-1;
     });
     regionPoleCue.hidden=detail||visibleRegionCount>0;
   }
@@ -398,10 +399,10 @@
     regionMapArt.style.transform='';
     regionMap.classList.remove('is-zoomed','is-detail','is-detail-ready');
     regionFallback.setAttribute('aria-hidden','true');
-    regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis III candidate regions. Drag to rotate.');
+    regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis IV candidate regions. Drag to rotate.');
     if(resetOrientation){regionYaw=regionHomeYaw;regionPitch=regionHomePitch;}
     drawRegionSurface();
-    $('#region-map-note').textContent='The Moon rotates slowly. Drag to explore; select a numbered point to zoom in, then select it again to zoom out.';
+    $('#region-map-note').textContent='Drag to rotate, or focus the globe and use arrow keys. Select a numbered region to zoom in; select it again to return.';
     updateRegionReset();
     updateRegionSpin();
   }
@@ -460,10 +461,28 @@
   }
   regionMap.addEventListener('pointerup',releaseRegionPointer);
   regionMap.addEventListener('pointercancel',releaseRegionPointer);
+  regionMap.addEventListener('focusin',updateRegionSpin);
+  regionMap.addEventListener('focusout',()=>requestAnimationFrame(updateRegionSpin));
+  regionMap.addEventListener('keydown',event=>{
+    if(event.target!==regionMap||regionMap.classList.contains('is-detail'))return;
+    const step=.12;
+    if(event.key==='ArrowLeft')regionYaw-=step;
+    else if(event.key==='ArrowRight')regionYaw+=step;
+    else if(event.key==='ArrowUp')regionPitch=clamp(regionPitch+step,-Math.PI/2,Math.PI/2);
+    else if(event.key==='ArrowDown')regionPitch=clamp(regionPitch-step,-Math.PI/2,Math.PI/2);
+    else return;
+    event.preventDefault();
+    drawRegionSurface();
+    updateRegionReset();
+  });
   function regionSpinTick(now){
     regionSpinFrame=0;
-    if(!regionSpinVisible||!moving||!regionRenderer||document.hidden||regionDrag||regionMap.classList.contains('is-zoomed')){
+    if(!regionSpinVisible||!moving||!regionRenderer||document.hidden||regionDrag||document.activeElement===regionMap||regionMap.classList.contains('is-zoomed')){
       regionLastFrame=0;
+      return;
+    }
+    if(innerWidth<=720&&regionLastFrame&&now-regionLastFrame<1000/30){
+      regionSpinFrame=requestAnimationFrame(regionSpinTick);
       return;
     }
     if(regionLastFrame)regionYaw+=Math.min((now-regionLastFrame)/1000,.1)*.085;
@@ -473,7 +492,7 @@
     regionSpinFrame=requestAnimationFrame(regionSpinTick);
   }
   function updateRegionSpin(){
-    const shouldSpin=regionSpinVisible&&moving&&regionRenderer&&!document.hidden&&!regionDrag&&!regionMap.classList.contains('is-zoomed');
+    const shouldSpin=regionSpinVisible&&moving&&regionRenderer&&!document.hidden&&!regionDrag&&document.activeElement!==regionMap&&!regionMap.classList.contains('is-zoomed');
     if(shouldSpin){
       if(!regionSpinFrame){regionLastFrame=0;regionSpinFrame=requestAnimationFrame(regionSpinTick);}
     }else if(regionSpinFrame){
@@ -500,6 +519,7 @@
       marker.style.top='';
       marker.style.opacity='';
       marker.style.pointerEvents='';
+      marker.tabIndex=0;
     });
     updateRegionSpin();
   });
@@ -582,13 +602,15 @@
   }
   function bootRegionSurface(){
     if(regionRenderer||navigator.connection?.saveData||location.protocol==='file:')return;
+    if(!regionTexture.hasAttribute('src'))regionTexture.src=regionTexture.dataset.src;
+    if(!regionHeight.hasAttribute('src'))regionHeight.src=regionHeight.dataset.src;
     loadLunar().then(async()=>{
       regionRenderer=await window.periluneMesh(regionSurface,regionTexture,{sphere:true,heightImage:regionHeight});
       if(!regionRenderer)return;
       regionMap.classList.add('is-3d');
       regionFallback.setAttribute('aria-hidden','true');
-      regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis III candidate regions. Drag to rotate.');
-      $('#region-map-note').textContent='The Moon rotates slowly. Drag to explore; select a numbered point to zoom in, then select it again to zoom out.';
+      regionMap.setAttribute('aria-label','Interactive 3D globe of the Moon with nine NASA Artemis IV candidate regions. Drag to rotate.');
+      $('#region-map-note').textContent='Drag to rotate, or focus the globe and use arrow keys. Select a numbered region to zoom in; select it again to return.';
       drawRegionSurface();
       updateRegionSpin();
     }).catch(error=>console.error('Unable to initialize the south-pole 3D view.',error));

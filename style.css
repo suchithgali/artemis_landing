@@ -147,6 +147,7 @@
 .region-reset{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#292a28}
 .region-reset:disabled{opacity:.42;cursor:not-allowed;text-decoration:none}
 .region-model{position:relative;width:100%;aspect-ratio:1430/1105;overflow:hidden;border-radius:50%;isolation:isolate;background:#08090a;box-shadow:0 22px 48px #07090a35}
+.region-model:focus-visible{outline:3px solid var(--signal);outline-offset:5px}
 .region-model.is-3d{aspect-ratio:1}
 .region-model.is-detail{aspect-ratio:1430/1105;cursor:default;touch-action:pan-y}
 .region-model-art{position:absolute;inset:0;transform-origin:0 0;transition:transform .82s var(--ease)}
@@ -192,6 +193,9 @@
 .region-model.is-3d.is-dragging .region-poi{transition:none}
 .region-map-note{margin-top:1.2rem;color:#42433f}
 .region-credit{margin-top:.55rem;color:#666761}
+.region-method{display:grid;gap:.45rem;margin-top:.9rem;padding:.8rem .9rem;border-left:2px solid var(--signal);background:#08090a08;color:#555650;font-size:.76rem;line-height:1.45}
+.region-method p{margin:0}
+.region-method .mono{display:inline-block;min-width:5.2em;color:#30312f;font-size:.65rem;letter-spacing:.08em}
 .region-report{margin-top:.55rem;color:#292a28;font-size:.72rem}
 #roadmap{padding:clamp(120px,17svh,210px) var(--gutter);display:grid;grid-template-columns:43% 52%;align-items:start;justify-content:space-between;background-color:#101112}
 .plan-title{position:sticky;top:120px}.plan-title h2{font-size:8.5vw}.plan-title .body-text{color:#c2c3c4;max-width:21em}.toolchain{color:#f5f5f3;display:flex;gap:1.3em;align-items:center;margin-top:2.3rem}.toolchain i{height:1.1em;width:2px;background:var(--signal);transform:skew(-23deg)}

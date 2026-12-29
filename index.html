@@ -170,7 +170,7 @@
           <a href="https://www.jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/" target="_blank" rel="noreferrer">Ice at the Moon’s poles</a>
           <a href="https://iopscience.iop.org/article/10.3847/PSJ/adbc9d" target="_blank" rel="noreferrer">North/south terrain study</a>
           <a href="https://www.nasa.gov/reference/moonbase-environment/" target="_blank" rel="noreferrer">South pole environment</a>
-          <a href="https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/" target="_blank" rel="noreferrer">NASA Artemis IV plan</a>
+          <a href="https://www.nasa.gov/mission/artemis-iv/" target="_blank" rel="noreferrer">NASA Artemis IV mission plan</a>
         </div>
       </div>
     </div>
@@ -204,9 +204,9 @@
   <section id="orbit" class="light" data-chapter="Regions" aria-labelledby="regions-title">
     <div class="lab-wrap region-wrap">
       <div class="lab-copy region-copy">
-        <p class="kicker mono"><span class="speed"></span>NASA Artemis III candidate regions</p>
+        <p class="kicker mono"><span class="speed"></span>NASA Artemis IV candidate regions</p>
         <h2 id="regions-title" class="display sliced">South pole<br>regions</h2>
-        <p class="body-text">Explore the nine lunar south-pole regions NASA identified as potential Artemis III landing areas. Each region contains multiple possible sites; the final touchdown location has not been selected.</p>
+        <p class="body-text">Explore the nine lunar south-pole regions NASA identified as potential Artemis IV landing areas. Each region contains multiple possible sites; the final touchdown location has not been selected.</p>
         <div class="region-detail" id="region-detail" aria-live="polite" aria-atomic="true">
           <p class="region-index mono" id="region-index">Region 01 / 09</p>
           <h3 id="region-name">Peak near Cabeus B</h3>
@@ -220,8 +220,8 @@
           </dl>
           <p class="region-stats-note">Approximate reference coordinates, not selected landing pads. Pole distance uses a 1,737.4 km lunar radius.</p>
           <p class="region-status"><span class="mono">Candidate status</span> One of nine regions under review; multiple potential landing sites remain within the area.</p>
-          <p class="region-status"><span class="mono">NASA selection factors</span> Terrain safety, surface hazards, sunlight, communications, mission availability and science value.</p>
-          <a class="region-source mono" href="https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/" target="_blank" rel="noreferrer">NASA region update <span aria-hidden="true">↗</span></a>
+          <p class="region-status"><span class="mono">Historical downselect factors</span> NASA’s technical report describes Artemis III criteria, including terrain safety, hazards, illumination, communications and science value. These are not confirmed Artemis IV rankings.</p>
+          <a class="region-source mono" href="https://www.nasa.gov/mission/artemis-iv/" target="_blank" rel="noreferrer">NASA Artemis IV mission <span aria-hidden="true">↗</span></a>
           <a class="region-source mono" href="https://doi.org/10.5066/P1MEQ6UK" target="_blank" rel="noreferrer">USGS navigation grids <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -230,11 +230,11 @@
           <span class="mono">The Moon · 9 candidate regions</span>
           <button id="region-reset" class="region-reset mono" type="button" disabled>Reset view</button>
         </div>
-        <div class="region-model" id="region-model" role="group" aria-label="Moon map with nine Artemis III candidate regions">
+        <div class="region-model" id="region-model" role="group" tabindex="0" aria-describedby="region-map-note" aria-label="Moon map with nine Artemis IV candidate regions">
           <div class="region-model-art" id="region-model-art">
             <img src="media/artemis-iii-regions.jpg" loading="lazy" decoding="async" width="1430" height="1105" draggable="false" alt="NASA lunar south-pole terrain mosaic showing the nine candidate landing regions outlined in yellow.">
-            <img id="region-texture" class="region-texture-source" src="media/moon-global-color.jpg" decoding="async" width="2048" height="1024" alt="" aria-hidden="true">
-            <img id="region-height" class="region-texture-source" src="media/moon-global-height.jpg" decoding="async" width="1024" height="512" alt="" aria-hidden="true">
+            <img id="region-texture" class="region-texture-source" data-src="media/moon-global-color.jpg" decoding="async" width="2048" height="1024" alt="" aria-hidden="true">
+            <img id="region-height" class="region-texture-source" data-src="media/moon-global-height.jpg" decoding="async" width="1024" height="512" alt="" aria-hidden="true">
             <canvas id="region-surface" class="region-surface" width="1" height="1" aria-hidden="true"></canvas>
             <canvas id="region-detail-surface" class="region-surface region-detail-surface" width="1" height="1" aria-hidden="true"></canvas>
             <svg class="region-leaders" viewBox="0 0 1430 1105" aria-hidden="true"><path d="M172 567 104 513M672 530 611 438M829 409 745 327M1201 298 1060 230M958 276 1010 340M1101 475 1047 370M1301 320 1310 421M486 774 573 681M1101 972 998 943"/></svg>
@@ -250,9 +250,15 @@
             <button class="region-poi" type="button" data-region="slater" data-x="69.7" data-y="85.3" style="--x:77%;--y:88%;--target-x:69.7%;--target-y:85.3%" aria-label="Slater Plain" aria-controls="region-detail" aria-pressed="false"><span aria-hidden="true">09</span></button>
           </div>
         </div>
-        <p class="region-map-note mono" id="region-map-note">Drag to rotate; select a marker to zoom in, then select it again to zoom out</p>
+        <p class="region-map-note mono" id="region-map-note">Drag to rotate, or focus the globe and use arrow keys. Select a numbered region to zoom in; select it again to return.</p>
         <p class="region-credit mono">Globe: NASA / LRO / GSFC / ASU · Polar detail: NASA / GSFC / ASU / JSC / AGDT</p>
-        <a class="region-report mono" href="https://ntrs.nasa.gov/citations/20250011660" target="_blank" rel="noreferrer">NASA technical site-selection summary <span aria-hidden="true">↗</span></a>
+        <aside class="region-method" aria-label="Data and model notes">
+          <p><span class="mono">MODEL</span> Concept visualization, not a flight-certified landing simulator.</p>
+          <p><span class="mono">REGIONS</span> NASA lists these nine areas for Artemis IV; pins indicate broad regions, not specific touchdown points.</p>
+          <p><span class="mono">RELIEF</span> Shaded terrain imagery, not live lighting; darkness alone does not identify permanent shadow.</p>
+          <p><span class="mono">SOURCE NOTE</span> The linked technical downselect documents Artemis III-era analysis, not a final Artemis IV site selection.</p>
+        </aside>
+        <a class="region-report mono" href="https://ntrs.nasa.gov/citations/20250011660" target="_blank" rel="noreferrer">Historical Artemis III technical downselect <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

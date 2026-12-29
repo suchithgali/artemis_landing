@@ -104,7 +104,7 @@ window.periluneMesh = async function (canvas, image, options = {}) {
   canvas.addEventListener('webglcontextlost',()=>{lost=true;parent.classList.remove('ready')});
   const draw=function(yaw,pitch,width,height=width) {
     if(lost)return;
-    const ratio=Math.min(2,devicePixelRatio);
+    const ratio=Math.min(2,devicePixelRatio,innerWidth<=720?1.35:2);
     const pxWidth=Math.min(maxBufferSize,Math.ceil(width*ratio));
     const pxHeight=Math.min(maxBufferSize,Math.ceil(height*ratio));
     if(pxWidth!==oldWidth||pxHeight!==oldHeight){
